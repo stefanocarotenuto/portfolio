@@ -168,6 +168,13 @@ html:not(.js) .comando { display: none; }
 @keyframes saluta { 15%, 45%, 75% { transform: rotate(16deg); } 30%, 60% { transform: rotate(-8deg); } }
 
 
+.informativa .contenuto { max-width: 42em; }
+.informativa h2 { margin: 36px 0 8px; font: 700 1.05rem/1.3 var(--text); }
+.informativa p + p, .informativa ul + p, .informativa p + ul { margin-top: 12px; }
+.informativa ul { padding-left: 1.2em; list-style: disc; }
+.informativa li + li { margin-top: 10px; }
+.informativa .aggiornato { margin-bottom: 20px; color: var(--grigio); font-size: .9rem; }
+
 @media print { .tana { display: none; } }
 @media (prefers-reduced-motion: reduce) {
   .menu-voci a::after, .js .saluto { transition: none; }
