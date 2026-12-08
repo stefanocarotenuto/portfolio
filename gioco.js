@@ -526,9 +526,9 @@
     }
     ombra(f, 197, 30, 2, 60, .35); ombra(f, 303, 30, 2, 60, .35);
     // orologio da parete, con la sua ombra
-    for (let y = -4; y <= 4; y++) for (let x = -4; x <= 4; x++) if (Math.hypot(x, y) <= 4.2) r(f, 189 + x, 43 + y, 1, 1, 'rgba(18,8,22,.3)');
-    for (let y = -4; y <= 4; y++) for (let x = -4; x <= 4; x++) { const d = Math.hypot(x, y); if (d <= 4.2) r(f, 190 + x, 42 + y, 1, 1, d > 3.2 ? '#1d1a1d' : y < -1 && x < 0 ? '#fbf4e4' : '#ece2ca'); }
-    r(f, 190, 39, 1, 3, '#1d1a1d'); r(f, 190, 42, 2, 1, '#1d1a1d');
+    for (let y = -4; y <= 4; y++) for (let x = -4; x <= 4; x++) if (Math.hypot(x, y) <= 4.2) r(f, 163 + x, 43 + y, 1, 1, 'rgba(18,8,22,.3)');
+    for (let y = -4; y <= 4; y++) for (let x = -4; x <= 4; x++) { const d = Math.hypot(x, y); if (d <= 4.2) r(f, 164 + x, 42 + y, 1, 1, d > 3.2 ? '#1d1a1d' : y < -1 && x < 0 ? '#fbf4e4' : '#ece2ca'); }
+    r(f, 164, 39, 1, 3, '#1d1a1d'); r(f, 164, 42, 2, 1, '#1d1a1d');
     // due mensole di libri, larghe circa 1,4 m, con l'ombra sul muro
     [48, 66].forEach(y => {
       ombra(f, 17, y + 3, 50, 2, .5); ombra(f, 17, y + 5, 50, 1, .25);
@@ -843,7 +843,7 @@
     libro: { r: [42, 52, 12, 16], x: 48, c: () => !s.libro },
     moka: { r: [161, 86, 11, 13], x: 167 },
     tazza: { r: [172, 88, 11, 11], x: 177, c: () => !s.tazza },
-    orologio: { r: [184, 36, 12, 12], x: 190 },
+    orologio: { r: [158, 36, 12, 12], x: 164 },
     giornale: { r: [198, 124, 20, 12], x: 208, c: () => !s.giornale },
     modem: { r: [120, 91, 12, 8], x: 126 },
     monitor: { r: [130, 74, 28, 24], x: 144 },
