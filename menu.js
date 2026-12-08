@@ -77,7 +77,10 @@ const carica = () => caricamento ??= new Promise((ok, no) => {
   s.onerror = () => { s.remove(); caricamento = null; no(); };
   document.head.append(s);
 });
-const gioca = (origine, da) => carica().then(() => window.avventura.apri(da, origine), () => {});
+// Conta le aperture del gioco su GoatCounter, in forma anonima.
+const conta = (evento) => { try { window.goatcounter?.count?.({ path: evento, event: true }); } catch {} };
+window.contaEvento = conta;
+const gioca = (origine, da) => carica().then(() => { conta('easter-egg-aperto'); window.avventura.apri(da, origine); }, () => {});
 
 // La tana: dentro la sfera gialla, sotto il sito del 2026, è ancora inizio Duemila.
 // Solo su schermi larghi con il mouse: la si scopre passandoci sopra.

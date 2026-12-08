@@ -150,7 +150,6 @@ html:not(.js) .comando { display: none; }
 .piede :focus-visible { outline-color: var(--giallo); }
 .piede .griglia { align-items: end; }
 .piede .contenuto { grid-column: 4 / span 5; grid-row: 1; align-self: start; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px var(--colonna); padding-bottom: 40px; }
-.piede-statistiche { display: grid; gap: 2px; }
 @media (min-width: 961px) { .piede .contenuto > span:nth-child(2) { grid-row: span 2; } }
 .coniglio { display: block; width: fit-content; margin-top: 10px; font-size: 1.15rem; line-height: 1.2; letter-spacing: .1em; text-decoration: none; filter: grayscale(.2); transition: transform .2s; }
 .coniglio:hover { transform: translateY(-2px); }
@@ -168,12 +167,6 @@ html:not(.js) .comando { display: none; }
 .js .saluta .mano { animation: saluta 1.6s .3s ease-in-out; }
 @keyframes saluta { 15%, 45%, 75% { transform: rotate(16deg); } 30%, 60% { transform: rotate(-8deg); } }
 
-a.sa-credit, a.sa-credit:visited, a.sa-credit:hover, a.sa-credit:active { all: unset !important; display: block !important; cursor: pointer !important; line-height: 1.6 !important; }
-a.sa-credit:focus-visible { outline: 2px solid currentColor !important; outline-offset: 4px !important; }
-a.sa-credit > span { all: unset !important; }
-a.sa-credit > .sa-credit__byline { white-space: nowrap !important; }
-a.sa-credit svg { all: unset !important; display: inline-block !important; height: .914em !important; vertical-align: -.2em !important; fill: currentColor !important; }
-@supports (height: 1cap) { a.sa-credit svg { height: 1.305714cap !important; vertical-align: -.285714cap !important; } }
 
 @media print { .tana { display: none; } }
 @media (prefers-reduced-motion: reduce) {

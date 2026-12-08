@@ -1007,6 +1007,7 @@
 
   const mostraFine = () => {
     if (!aperto) return;
+    window.contaEvento?.('easter-egg-finito');
     fine.hidden = false;
     voce.textContent = '';
     fineTitolo.focus();
