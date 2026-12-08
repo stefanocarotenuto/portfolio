@@ -20,20 +20,10 @@ const mostraGriglia = si => {
   griglia.setAttribute('aria-pressed', si);
 };
 mostraGriglia(!radice.classList.contains('senza-griglia'));
-const salvaGriglia = si => { try { localStorage.setItem('griglia', si ? 'si' : 'no'); } catch {} };
-let clic = 0, ultimo = 0, statoIniziale = true;
 griglia.addEventListener('click', () => {
-  const prima = !radice.classList.contains('senza-griglia'), ora = performance.now();
-  if (ora - ultimo > 700) { clic = 0; statoIniziale = prima; }
-  ultimo = ora;
-  if (++clic === 7) {
-    clic = 0;
-    mostraGriglia(statoIniziale);
-    salvaGriglia(statoIniziale);
-    return gioca(centro(griglia), griglia);
-  }
-  mostraGriglia(!prima);
-  salvaGriglia(!prima);
+  const si = radice.classList.contains('senza-griglia');
+  mostraGriglia(si);
+  try { localStorage.setItem('griglia', si ? 'si' : 'no'); } catch {}
 });
 
 const forma = document.querySelector('.macchia-forma');
@@ -90,6 +80,8 @@ const carica = () => caricamento ??= new Promise((ok, no) => {
 const gioca = (origine, da) => carica().then(() => window.avventura.apri(da, origine), () => {});
 
 // La tana: dentro la sfera gialla, sotto il sito del 2026, è ancora inizio Duemila.
+// Solo su schermi larghi con il mouse: la si scopre passandoci sopra.
+const conMouse = matchMedia('(hover: hover) and (pointer: fine) and (min-width: 961px)');
 const apre = document.querySelector('.apre');
 const tana = document.createElement('div');
 tana.className = 'tana';
@@ -103,12 +95,11 @@ tana.append(tt, invito);
 apre.append(tana);
 const tx = tt.getContext('2d');
 const bayer = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]];
-const tocco = matchMedia('(hover: none)');
 const schermino = ['ddddddddd', 'dsssssssd', 'dsssssssd', 'dsssssssd', 'dsssssssd', 'ddddddddd', '...ddd...', '.ddddddd.'];
-let apertura = 0, verso = 0, rafTana = null, attesa = null, richiamo = 0, tieni = 0;
+let apertura = 0, verso = 0, rafTana = null, attesa = null, tieni = 0;
 const tinte = { a: [234, 169, 58], b: [243, 196, 109], c: [217, 150, 47], n: [27, 20, 32], r: [36, 27, 43] };
 const disegnaTana = t => {
-  const e = Math.max(apertura, tocco.matches ? .22 : 0, richiamo);
+  const e = apertura;
   const img = tx.createImageData(40, 40), px = img.data;
   if (e > 0) for (let j = 0; j < 40; j++) for (let i = 0; i < 40; i++) {
     const d = Math.hypot(i - 19.5, j - 19.5) / 20;
@@ -146,33 +137,20 @@ const muoviTana = v => {
   if (!rafTana) rafTana = requestAnimationFrame(animaTana);
 };
 const posizionaTana = () => {
-  const a = apre.getBoundingClientRect(), h1 = apre.querySelector('h1'), sotto = apre.querySelector('.sotto');
-  let x, y, lato;
-  if (innerWidth > 960) {
-    const s = sotto.getBoundingClientRect(), h = h1.getBoundingClientRect();
-    lato = Math.min(200, (s.top - h.top) * .7);
-    x = s.left + s.width * .62;
-    y = h.top + (s.top - h.top) * .42;
-  } else {
-    const r = document.createRange();
-    r.selectNodeContents(h1);
-    const righe = r.getClientRects(), u = righe[righe.length - 1];
-    const spazio = apre.querySelector('.apre-testo').getBoundingClientRect().right - u.right;
-    if (!u || spazio < 72) { tana.hidden = true; return; }
-    lato = Math.min(150, spazio - 8, u.height * 1.5);
-    x = u.right + spazio / 2;
-    y = u.top + u.height / 2;
-  }
-  tana.hidden = false;
+  tana.hidden = !conMouse.matches;
+  if (tana.hidden) { clearTimeout(attesa); attesa = null; tieni = 0; apertura = verso = 0; return; }
+  const a = apre.getBoundingClientRect();
+  const s = apre.querySelector('.sotto').getBoundingClientRect(), h = apre.querySelector('h1').getBoundingClientRect();
+  const lato = Math.min(200, (s.top - h.top) * .7);
+  const x = s.left + s.width * .62, y = h.top + (s.top - h.top) * .42;
   Object.assign(tana.style, { left: x - a.left - lato / 2 + 'px', top: y - a.top - lato / 2 + 'px', width: lato + 'px', height: lato + 'px' });
   disegnaTana(0);
 };
 posizionaTana();
 addEventListener('resize', posizionaTana);
+conMouse.addEventListener('change', posizionaTana);
 document.fonts?.ready.then(posizionaTana);
 const centroTana = () => { const r = tana.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, r: r.width / 2 }; };
-let tipo = 'mouse';
-tana.addEventListener('pointerdown', e => { tipo = e.pointerType; });
 const vicino = e => { const c = centroTana(); return !tana.hidden && Math.hypot(e.clientX - c.x, e.clientY - c.y) < Math.max(160, c.r * 1.6); };
 apre.addEventListener('pointermove', e => {
   if (e.pointerType !== 'mouse') return;
@@ -181,7 +159,7 @@ apre.addEventListener('pointermove', e => {
 });
 apre.addEventListener('pointerleave', () => { clearTimeout(attesa); attesa = null; if (performance.now() > tieni) muoviTana(0); });
 tana.addEventListener('click', () => {
-  if (tipo === 'mouse' && apertura < .6) return;
+  if (apertura < .6) return;
   muoviTana(1);
   gioca(centroTana());
 });
@@ -200,50 +178,18 @@ document.querySelector('.coniglio')?.addEventListener('click', e => {
   }, ridotto.matches ? 50 : 750);
 });
 
-// Il ritratto saluta e, se si resta un po', suggerisce dove guardare.
+// Il ritratto saluta quando entra in vista.
 const ritratto = document.querySelector('.ritratto');
 const foto = ritratto.querySelector('img');
-const fumetto = ritratto.querySelector('.saluto');
-let inVistaRitratto = false, timerIndizio = null, indizioDato = false;
-const suggerisci = () => {
-  timerIndizio = null;
-  if (!inVistaRitratto || indizioDato) return;
-  indizioDato = true;
-  ritratto.classList.remove('saluta');
-  setTimeout(() => {
-    const su = '<a href="#contenuto" tabindex="-1">' + (it ? 'in alto' : 'up top') + '</a>';
-    fumetto.innerHTML = '<span class="mano">🕳️</span> <span>' + (it ? 'Psst… sotto la sfera gialla, ' + su + ', è ancora inizio Duemila.' : 'Psst… under the yellow sphere ' + su + ', it’s still the early 2000s.') + '</span>';
-    fumetto.querySelector('a').addEventListener('click', e => {
-      e.preventDefault();
-      scrollTo({ top: 0, behavior: ridotto.matches ? 'auto' : 'smooth' });
-      setTimeout(luccica, ridotto.matches ? 0 : 700);
-    });
-    fumetto.classList.add('indizio');
-    ritratto.classList.add('saluta');
-  }, 320);
-};
-const luccica = () => {
-  if (tana.hidden || verso) return;
-  let n = ridotto.matches ? 5 : 0;
-  const batti = () => {
-    richiamo = n % 2 ? .12 : .42;
-    disegnaTana(0);
-    if (++n < 6) setTimeout(batti, 260);
-    else setTimeout(() => { richiamo = 0; disegnaTana(0); }, 3500);
-  };
-  batti();
-};
 const saluta = () => ritratto.classList.add('saluta');
-new IntersectionObserver(([v]) => {
-  inVistaRitratto = v.isIntersecting;
-  if (!inVistaRitratto) { clearTimeout(timerIndizio); timerIndizio = null; return; }
-  if (!ritratto.classList.contains('saluta')) foto.complete ? saluta() : foto.addEventListener('load', saluta, { once: true });
-  if (!indizioDato && !timerIndizio) timerIndizio = setTimeout(suggerisci, 3000);
-}, { threshold: .5 }).observe(ritratto);
-
-function centro(el) { const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }
+const osserva = new IntersectionObserver(([v]) => {
+  if (!v.isIntersecting) return;
+  osserva.disconnect();
+  foto.complete ? saluta() : foto.addEventListener('load', saluta, { once: true });
+}, { threshold: .5 });
+osserva.observe(ritratto);
 
 console.log('%c' + (it
-  ? 'Ciao, curioso del codice! 👋\nNiente framework: solo HTML, CSS e JavaScript.\nIl sorgente è su https://github.com/stefanocarotenuto/portfolio\nC’è un segreto: fermati un attimo al centro della sfera gialla. Oppure clicca sette volte di fila su «Griglia».'
-  : 'Hi, code-curious friend! 👋\nNo framework: just HTML, CSS and JavaScript.\nThe source is on https://github.com/stefanocarotenuto/portfolio\nThere’s a secret: rest your pointer in the middle of the yellow sphere. Or click «Grid» seven times in a row.'),
+  ? 'Ciao, curioso del codice! 👋\nNiente framework: solo HTML, CSS e JavaScript.\nIl sorgente è su https://github.com/stefanocarotenuto/portfolio\nC’è un segreto: fermati un attimo al centro della sfera gialla.'
+  : 'Hi, code-curious friend! 👋\nNo framework: just HTML, CSS and JavaScript.\nThe source is on https://github.com/stefanocarotenuto/portfolio\nThere’s a secret: rest your pointer in the middle of the yellow sphere.'),
   'font: 500 13px/1.6 system-ui, sans-serif; padding: 8px 12px; border-left: 4px solid #eaa93a');
