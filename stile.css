@@ -5,9 +5,9 @@
   --grigio: #595959;
   --grigio-chiaro: #b3b3b3;
   --griglia: #efefef;
+  --bodoni: "bodoni-std", Georgia, "Times New Roman", serif;
   --text: "neue-haas-grotesk-text", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --display: "neue-haas-grotesk-display", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --bodoni: "bodoni-std", Georgia, "Times New Roman", serif;
   --colonna: 24px;
   --taglio: clamp(20px, 3.2vw, 48px);
   --margine: max(24px, env(safe-area-inset-left, 0px));
@@ -85,6 +85,7 @@ html:not(.js) .comando { display: none; }
 }
 .apre-testo { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--colonna); padding-bottom: clamp(40px, 5vw, 64px); }
 .apre h1 { grid-column: 1 / span 8; max-width: 15em; font: 700 clamp(2.3rem, 4.9vw, 4.3rem)/1 var(--display); letter-spacing: -.01em; }
+.apre h1 .bodoni { font: italic 400 1.1em/1 var(--bodoni); letter-spacing: -.005em; }
 .apre .sotto { grid-column: 8 / -1; max-width: 34ch; margin-top: clamp(40px, 5vw, 72px); font: 500 clamp(1.2rem, 1.6vw, 1.4rem)/1.42 var(--display); text-wrap: pretty; }
 .apre .azioni { grid-column: 8 / -1; display: flex; flex-wrap: wrap; gap: 8px 32px; margin-top: 24px; }
 .azioni a, .altro a { font: 500 1.05rem/1.3 var(--text); text-decoration: none; }
@@ -92,7 +93,7 @@ html:not(.js) .comando { display: none; }
 
 .sezione { padding-block: clamp(40px, 5vw, 64px) clamp(48px, 6vw, 80px); }
 .sezione .griglia, .contatti .griglia { row-gap: clamp(24px, 3vw, 40px); }
-.testata { grid-column: 1 / -1; padding-top: 18px; font: 400 clamp(1.9rem, 3.5vw, 3rem)/1.05 var(--display); word-spacing: .06em; text-wrap: balance; }
+.testata { grid-column: 1 / -1; padding-top: 18px; font: italic 400 clamp(2.1rem, 4vw, 3.4rem)/1.05 var(--bodoni); text-wrap: balance; }
 .competenze { font: 400 clamp(1.4rem, 2.4vw, 2rem)/1.35 var(--display); word-spacing: .06em; }
 .competenze li { display: inline; }
 .competenze li + li::before { content: " / " / ""; padding-inline: .15em; font: 500 1em/1 var(--text); }
@@ -104,8 +105,18 @@ html:not(.js) .comando { display: none; }
     linear-gradient(var(--nero), var(--nero)) right top / calc(100% - var(--anno) - var(--colonna)) 1px no-repeat;
 }
 .anni { padding-top: .1em; font: 500 .95rem/1.5 var(--text); letter-spacing: .01em; font-variant-numeric: tabular-nums; }
-.ruolo, .sede, .autori { color: var(--grigio); }
-.ruolo a { color: var(--nero); }
+.ruolo, .sede { color: var(--grigio); }
+.ruolo a, .esteso a { color: var(--nero); }
+.esteso a { white-space: nowrap; }
+.esteso { display: block; margin-top: 2px; color: var(--grigio); font-weight: 400; font-size: .94rem; text-wrap: pretty; }
+.progetti { grid-column: 2 / -1; display: grid; grid-template-columns: subgrid; margin: 14px 0 0; padding: 0; list-style: none; }
+.progetti > li { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; padding-block: 12px 14px; border-top: 1px solid #d6d6d6; }
+.progetti .nome { font-weight: 500; }
+.ente { display: block; margin-top: 2px; font: 700 1rem/1.4 var(--text); letter-spacing: 0; }
+.ente-esteso { display: block; margin-top: 4px; max-width: 16em; color: var(--grigio); font: 400 .85rem/1.4 var(--text); letter-spacing: 0; }
+.gruppo-ente { padding-bottom: 28px; }
+.gruppo-ente > .progetti { margin-top: 0; }
+.gruppo-ente > .progetti > li:first-child { padding-top: 0; border-top: 0; }
 .pubbl > li { grid-template-columns: 2fr 6fr 1fr; }
 .pubbl .anni span { display: block; }
 .pubbl .tipo { margin-top: 4px; color: var(--grigio); font: 500 .75rem/1.5 var(--text); letter-spacing: .12em; text-transform: uppercase; }
@@ -113,8 +124,9 @@ html:not(.js) .comando { display: none; }
 .pubbl .nome { font: italic 400 1.3rem/1.25 var(--bodoni); }
 .pubbl .nome a { text-decoration: none; }
 .pubbl .nome a:hover { text-decoration: underline; }
-.pubbl .sede, .pubbl .autori { font-size: .94rem; }
-.pubbl .copertina { justify-self: end; width: 56px; border: 1px solid #ccc; }
+.pubbl .sede { font-size: .94rem; }
+.pubbl .copertina { justify-self: end; width: 40px; border: 1px solid #ccc; }
+.pubbl > .gruppo { display: block; padding: 40px 0 6px; background: none; color: var(--grigio); font: 500 .75rem/1.5 var(--text); letter-spacing: .12em; text-transform: uppercase; }
 
 .contatti {
   padding-block: calc(clamp(40px, 5vw, 64px) + var(--taglio)) calc(clamp(56px, 7vw, 96px) + var(--taglio));
@@ -181,11 +193,14 @@ a.sa-credit svg { all: unset !important; display: inline-block !important; heigh
   html:not(.js) .menu-voci { flex-wrap: wrap; gap: 6px 18px; }
   .saluto { top: -12%; }
   .righe > li { --anno: calc(-1 * var(--colonna)); grid-template-columns: minmax(0, 1fr); row-gap: 2px; padding-top: 16px; }
-  .pubbl > li { grid-template-columns: minmax(0, 1fr) 48px; column-gap: 16px; }
+  .progetti, .progetti > li { grid-column: 1; grid-template-columns: minmax(0, 1fr); row-gap: 2px; }
+  .progetti, .gruppo-ente > .progetti { margin-top: 10px; }
+  .gruppo-ente > .progetti > li:first-child { padding-top: 12px; border-top: 1px solid #d6d6d6; }
+  .pubbl > li { grid-template-columns: minmax(0, 1fr) 36px; column-gap: 16px; }
   .pubbl .anni span { display: inline; }
   .pubbl .tipo { margin-left: 8px; }
   .pubbl .anni, .pubbl .voce { grid-column: 1; }
-  .pubbl .copertina { grid-column: 2; grid-row: 1 / span 2; width: 48px; align-self: start; margin-top: 4px; }
+  .pubbl .copertina { grid-column: 2; grid-row: 1 / span 2; width: 36px; align-self: start; margin-top: 4px; }
 }
 @media (max-width: 600px) {
   .piede .contenuto { grid-column: 1 / -1; padding-bottom: 8px; }
