@@ -886,8 +886,8 @@
     });
     // felpa con la zip aperta: maniche, corpo, cappuccio, tasca a marsupio
     b.poli(OM.felpaS, [9, 22], [23, 22], [24, 27], [8, 27]);
-    b.tratto(OM.felpa, 6, [5, 30], [4.5, 53]); b.tratto(OM.felpa, 6, [27, 30], [27.3, 41.5]);
-    b.tratto(OM.felpaD, 1.2, [2, 32], [1.8, 54]); b.tratto(OM.felpaL, 1.2, [30, 32], [30.1, 41]);
+    b.tratto(OM.felpa, 6, [5, 30], [4.5, 53]); b.tratto(OM.felpa, 6, [27, 30], [27.5, 53]);
+    b.tratto(OM.felpaD, 1.2, [2, 32], [1.8, 54]); b.tratto(OM.felpaL, 1.2, [30, 32], [30.2, 54]);
     b.poli(OM.felpa, [6, 26], [11, 23], [21, 23], [26, 26], [25.5, 58], [6.5, 58]);
     b.poli(OM.felpaS, [6.5, 30], [8.5, 30], [8, 58], [6.5, 58]); b.poli(OM.felpaL, [23.5, 30], [25.5, 30], [25.5, 58], [24, 58]);
     b.poli(OM.maglia, [12.5, 23], [19.5, 23], [19, 56], [13, 56]); b.px(OM.magliaL, 17, 26, 1, 28);
@@ -897,15 +897,14 @@
     b.poli(OM.felpaS, [25, 44], [20, 42], [20, 51], [25, 51]); b.poli(OM.felpa, [24, 45], [20.5, 43.5], [20.5, 50], [24, 50]);
     for (let a = 7; a < 25; a += 2) b.px(OM.felpaS, a, 54, 1, 4);
     b.px(OM.felpaD, 6, 57, 20, 1);
-    [[2, 50], [24.5, 40.5]].forEach(([a, c]) => { for (let k = 0; k < 6; k += 2) b.px(OM.felpaS, a + k, c, 1, 4); b.px(OM.felpaD, a, c + 4, 6, 1); });
-    b.px(OM.felpaS, 3, 39, 3, 1); b.px(OM.felpaS, 4, 41, 2, 1); b.px(OM.felpaS, 26, 36, 3, 1);
+    [[2, 50], [25, 50]].forEach(([a, c]) => { for (let k = 0; k < 6; k += 2) b.px(OM.felpaS, a + k, c, 1, 4); b.px(OM.felpaD, a, c + 4, 6, 1); });
+    b.px(OM.felpaS, 3, 39, 3, 1); b.px(OM.felpaS, 4, 41, 2, 1); b.px(OM.felpaS, 26, 40, 3, 1);
     // mani
-    b.ell(OM.pelle, 4.5, 58, 2.6, 3.4); b.px(OM.pelleS, 2, 57, 1, 3);
+    b.ell(OM.pelle, 4.5, 58, 2.6, 3.4); b.ell(OM.pelle, 27.5, 58, 2.6, 3.4); b.px(OM.pelleS, 2, 57, 1, 3); b.px(OM.pelleL, 29, 57, 1, 3);
     testaFronteHD(b, parla);
   });
-  // Di profilo, verso destra. passo: quanto sono aperte le gambe; braccio: dove arriva la mano; alza: la gamba di dietro che passa;
-  // corto: il braccio che arriva al gomito, quello davanti verso destra e quello dietro verso sinistra.
-  const latoHD = (passo, braccio, alza, corto) => pixelArt(32, 120, tavOmino, x => {
+  // Di profilo, verso destra. passo: quanto sono aperte le gambe; braccio: dove arriva la mano; alza: la gamba di dietro che passa.
+  const latoHD = (passo, braccio, alza) => pixelArt(32, 120, tavOmino, x => {
     const b = pennelli(x);
     const gamba = (col, ombra, piede, ginocchio) => {
       b.tratto(col, 8, [16, 62], ginocchio, piede);
@@ -919,8 +918,7 @@
     else { gamba(OM.jeansS, OM.jeansD, [16 - dx, 112], [16 - dx * .45, 87]); gamba(OM.jeans, OM.jeansS, [16 + dx, 112], [16 + dx * .45, 87]); }
     for (let y = 104; y < 111; y += 3) b.px(OM.jeansS, 13 + (alza ? 0 : dx), y, 6, 1);
     // braccio dietro
-    if (corto === 'dietro') b.tratto(OM.felpaD, 5, [15, 29], [15 - braccio * .5, 41]);
-    else { b.tratto(OM.felpaD, 5, [15, 29], [15 - braccio * .5, 42], [15 - braccio, 54]); b.ell(OM.pelleS, 15 - braccio, 57, 2.3, 3); }
+    b.tratto(OM.felpaD, 5, [15, 29], [15 - braccio * .5, 42], [15 - braccio, 54]); b.ell(OM.pelleS, 15 - braccio, 57, 2.3, 3);
     // corpo con il cappuccio sulla schiena
     b.ell(OM.felpaS, 10.5, 25, 3.5, 4);
     b.poli(OM.felpa, [10, 24], [21, 24], [22, 58], [9.5, 58]);
@@ -930,16 +928,10 @@
     for (let a = 10; a < 22; a += 2) b.px(OM.felpaS, a, 54, 1, 4);
     b.px(OM.felpaD, 9.5, 57, 13, 1);
     // braccio davanti, con il polsino a coste
-    if (corto === 'davanti') {
-      b.tratto(OM.felpa, 5.5, [16, 29], [16 + braccio * .5, 41]);
-      b.tratto(OM.felpaL, 1.2, [18.5, 31], [18.3 + braccio * .5, 40]);
-      b.tratto(OM.felpaS, 4.5, [16 + braccio * .46, 40.5], [16 + braccio * .5, 42]);
-    } else {
-      b.tratto(OM.felpa, 5.5, [16, 29], [16 + braccio * .5, 42], [16 + braccio, 53]);
-      b.tratto(OM.felpaL, 1.2, [18.5, 31], [18.5 + braccio * .5, 42], [18 + braccio, 52]);
-      b.tratto(OM.felpaS, 4.5, [16 + braccio * .95, 51], [16 + braccio, 54]);
-      b.ell(OM.pelle, 16 + braccio, 57.5, 2.4, 3); b.px(OM.pelleL, Math.round(17 + braccio), 56, 1, 3);
-    }
+    b.tratto(OM.felpa, 5.5, [16, 29], [16 + braccio * .5, 42], [16 + braccio, 53]);
+    b.tratto(OM.felpaL, 1.2, [18.5, 31], [18.5 + braccio * .5, 42], [18 + braccio, 52]);
+    b.tratto(OM.felpaS, 4.5, [16 + braccio * .95, 51], [16 + braccio, 54]);
+    b.ell(OM.pelle, 16 + braccio, 57.5, 2.4, 3); b.px(OM.pelleL, Math.round(17 + braccio), 56, 1, 3);
     // testa di profilo
     b.poli(OM.pelleS, [13, 18], [19, 18], [19, 25], [13, 25]);
     b.ell(OM.pelle, 15.5, 11.5, 7, 8.5);
@@ -1240,9 +1232,8 @@
   });
   const antennaSx = specchia(antennaHD);
   const fermo = fronteHD(false), fermoParla = fronteHD(true);
-  const passiLato = [[1, 5, false], [0, 1, true], [1, -3, false], [0, 1, true]];
-  const destra = passiLato.map(([p, br, al]) => latoHD(p, br, al, 'davanti'));
-  const sinistra = passiLato.map(([p, br, al]) => specchia(latoHD(p, br, al, 'dietro')));
+  const destra = [[1, 5, false], [0, 1, true], [1, -3, false], [0, 1, true]].map(([p, br, al]) => latoHD(p, br, al));
+  const sinistra = destra.map(specchia);
   [fermo, fermoParla, ...destra, ...sinistra].forEach(bordoLuce);
   // la sagoma verde del personaggio preso dal raggio
   const alone = crea('canvas', { width: fermo.width, height: fermo.height });
