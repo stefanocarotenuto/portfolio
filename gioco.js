@@ -1463,6 +1463,7 @@
     if (!s.musica || !aperto || !preparaAudio()) return;
     ctx.resume();
     if (orologio) return;
+    passo = 0;
     prossima = ctx.currentTime + .08;
     orologio = setInterval(programma, 50);
     programma();
