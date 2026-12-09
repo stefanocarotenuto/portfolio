@@ -2187,12 +2187,16 @@
     s.duck.alto = 0; s.duck.posa = 'fermo';
     s.alieno.mira = false;
     await recita(A.ahia, voceAlieno()); if (!ancora()) return;
-    // Duck torna sul tappeto con il trofeo, l'alieno torna nel raggio e risale
+    // Duck torna sul tappeto con il trofeo e si rimette subito a dormire; intanto l'alieno torna nel raggio e risale
     s.duck.dir = -1; s.duck.posa = 'corsa';
     const xd = s.duck.x, torna = anima(1700, k => {
       if (s !== mio) return;
       s.duck.x = xd - (xd - 52) * k;
       s.duck.y = s.duck.x > 84 ? y1 : y1 + (127 - y1) * (84 - s.duck.x) / 32;
+    }).then(() => {
+      if (s !== mio) return;
+      s.duck = null; s.antenna = true;
+      aggiorna();
     });
     await recita(A.persa, voceAlieno()); if (!ancora()) return;
     s.raggio = { forza: 0 };
@@ -2205,8 +2209,6 @@
     await anima(300, k => { s.raggio.forza = 1 - k; }); if (!ancora()) return;
     s.raggio = null;
     await torna; if (!ancora()) return;
-    s.duck = null; s.antenna = true;
-    aggiorna();
     teremin(1200, 600, 1400);
     const xv = s.vicino.x, yv = s.vicino.y;
     await anima(1200, k => { s.vicino.x = xv + 20 * k * k; s.vicino.y = yv - 40 * k * k; }); if (!ancora()) return;
