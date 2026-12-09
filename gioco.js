@@ -5,13 +5,13 @@
 
   const T = it ? {
     titolo: 'Avventura punta e clicca d’inizio Duemila',
-    aiuto: 'Scegli un verbo, poi qualcosa nella stanza.',
+    aiuto: 'Scegli un’azione, poi qualcosa nella stanza.',
     musica: 'Musica', esci: 'Torna al 2026',
-    scena: 'Una stanza d’inizio Duemila. A sinistra uno stereo, un cane che dorme su un tappeto, il poster di «Ritorno al futuro» e una mensola di libri. Al centro un poster «Under construction», un orologio da parete e una scrivania con un monitor a tubo catodico, un modem, una moka e una tazza; per terra un giornale. A destra una finestra sul Vesuvio al tramonto, con un pino marittimo e le luci dei paesi sul mare.',
+    scena: 'Una stanza d’inizio Duemila. A sinistra uno stereo, Duck, un Jack Russell che dorme su un tappeto, il poster di «Ritorno al futuro» e una mensola di libri. Al centro un poster «Under construction», un orologio da parete e una scrivania con un computer dal monitor a tubo catodico, un modem, una moka e una tazza; per terra un giornale. A destra una finestra sul Vesuvio al tramonto, con un pino marittimo e le luci dei paesi sul mare.',
     verbi: { guarda: 'Guarda', prendi: 'Prendi', usa: 'Usa', parla: 'Parla' },
-    gruppi: { verbi: 'Verbi', stanza: 'Nella stanza', tasca: 'Inventario' },
+    gruppi: { verbi: 'Azioni', stanza: 'Nella stanza', tasca: 'Inventario' },
     vuota: 'Niente in tasca.', vai: 'Vai verso', con: 'con',
-    nomi: { finestra: 'finestra', poster: 'poster «Under construction»', film: 'poster di Ritorno al futuro', libro: 'libro di Zeldman', monitor: 'monitor', moka: 'moka', tazza: 'tazza', tazzaPiena: 'tazza di caffè', tazzaVuota: 'tazza vuota', orologio: 'orologio', modem: 'modem', cane: 'cane', radio: 'stereo', giornale: 'giornale' },
+    nomi: { finestra: 'finestra', poster: 'poster «Under construction»', film: 'poster di Ritorno al futuro', libro: 'libro di Zeldman', monitor: 'computer', moka: 'moka', tazza: 'tazza', tazzaPiena: 'tazza di caffè', tazzaVuota: 'tazza vuota', orologio: 'orologio', modem: 'modem', cane: 'Duck', antenna: 'antenna aliena', radio: 'stereo', giornale: 'giornale' },
     inizio: 'Inizio Duemila. Il mio primo sito non passa la validazione. Vediamo che si può fare.',
     base: {
       guarda: ['Niente di speciale.'],
@@ -49,7 +49,7 @@
         sfoglia: 'Un mattone sugli standard web. Va letto, non sfogliato.',
         leggi: 'Lo leggo tutto d’un fiato. HTML per la struttura, CSS per l’aspetto, tabelle solo per i dati. Ora so cosa fare.',
         sonno: 'Leggo tre righe e mi si chiudono gli occhi. Prima un caffè.',
-        letto: 'L’ho già letto. Ora tocca al monitor.',
+        letto: 'L’ho già letto. Ora tocca al computer.',
         usa: 'Prima lo prendo.',
         parla: 'Con i libri parlo solo dopo mezzanotte.'
       },
@@ -60,7 +60,7 @@
         sveglio: 'Ora sono sveglio, ma la pagina sta ancora in piedi su un’impalcatura di tabelle. Mi serve un buon libro.',
         nonLetto: 'Lancio il validatore: 147 errori. Il libro ce l’ho, ma non l’ho ancora letto.',
         dopo: 'Lo ricarico solo per rivedere i bollini.',
-        prendi: 'È un CRT da 17 pollici. Pesa più della scrivania.',
+        prendi: 'Il monitor è un CRT da 17 pollici. Pesa più della scrivania.',
         parla: '«Per favore, funziona in tutti i browser.» Non mi ascolta.',
         caffeManca: 'Lancio il validatore: 147 errori. Il libro ce l’ho, ma senza caffè non arrivo a pagina due.',
         tazza: 'Una tazza vuota non valida niente. Prima la riempio.',
@@ -92,7 +92,7 @@
       },
       orologio: {
         guarda: 'È fermo alle tre da anni, ma due volte al giorno segna l’ora giusta.',
-        giusto: 'Sono le tre in punto: oggi l’orologio ha ragione. Segno la data.',
+        dopo: 'Adesso so perché si è fermato alle tre.',
         prendi: 'Lo lascio lì. Prima o poi tocca a lui avere ragione.',
         usa: 'Gli do un colpetto. Le lancette non si muovono, ma almeno ci ho provato.',
         parla: 'Gli chiedo che ore sono. Ha ragione solo due volte al giorno, e non è questo il momento.'
@@ -104,12 +104,19 @@
         parla: 'Gli parlo e mi risponde fischiando. Secondo il giornale sono gli alieni.'
       },
       cane: {
-        guarda: 'Il cane. Dorme sul tappeto da quando ho iniziato il sito. Ogni tanto sogna e muove le zampe.',
-        prendi: 'Pesa venti chili e ha deciso che il tappeto è suo.',
+        guarda: 'Duck, il mio Jack Russell. Dorme sul tappeto da quando ho iniziato il sito. Ogni tanto sogna e muove le zampe.',
+        dopo: 'Duck dorme con l’antenna tra le zampe. Sogna altri alieni.',
+        prendi: 'Pesa sei chili, ma ha deciso che il tappeto è suo.',
         usa: 'Gli lancio una pallina. Non si alza: è in risparmio energetico.',
-        parla: 'Gli spiego la differenza tra div e table. Scodinzola: per lui va bene tutto.',
+        parla: 'Spiego a Duck la differenza tra div e table. Scodinzola: per Duck va bene tutto.',
         giornale: 'Sa benissimo cosa si fa con un giornale. Meglio di no.',
         tazza: 'Annusa la tazza e torna a dormire. Il caffè non è roba da cani.'
+      },
+      antenna: {
+        guarda: 'Un’antenna aliena. Duck non la molla e non la restituisce.',
+        prendi: 'Duck ringhia senza svegliarsi. L’antenna è sua.',
+        usa: 'Provo a sintonizzarla: si sente solo il fischio del modem. Allora il giornale aveva ragione.',
+        parla: '«Pronto?» Una voce lontana risponde: «Riprovo più tardi.»'
       },
       radio: {
         guarda: 'Uno stereo con un CD masterizzato. Sopra, a pennarello: «musica per lavorare».',
@@ -128,8 +135,34 @@
         ],
         prendi: 'Preso. Le notizie incredibili vanno conservate.',
         usa: 'Prima lo prendo.',
-        parla: 'Leggo i titoli ad alta voce. Il cane alza un orecchio.'
+        parla: 'Leggo i titoli ad alta voce. Duck alza un orecchio.'
       }
+    },
+    // Alle tre, o alle quindici, l'orologio riparte e arriva un alieno.
+    alieno: {
+      chi: 'Alieno',
+      tre: 'Sono le tre: per una volta l’orologio ha ragione. Ehi… le lancette si muovono!',
+      arriva: 'Quello non è dietro il Vesuvio. È qui fuori.',
+      klaatu: 'Klaatu barada nikto. Portami dal tuo webmaster.',
+      sonoIo: 'Il webmaster sono io. Più o meno.',
+      poster: 'In costruzione? Dai nostri registri questo pianeta doveva essere demolito per far posto a una superstrada iperspaziale.',
+      sito: 'È solo il mio sito. Il pianeta va bene così.',
+      esemplare: 'Un umano che si interessa agli standard web. Nei nostri archivi del 2026 ne risultano pochissimi: ci serve un esemplare.',
+      giu: 'Ehi! Mettimi giù!',
+      lento: 'Teletrasporto al 3%. Perché è così lento?',
+      modem: 'La linea è occupata dal modem. Va a 56k.',
+      aiuto: 'Se solo Duck si svegliasse…',
+      lassu: 'Da quassù non ci arrivo.',
+      ora: 'Non è il momento: sto fluttuando a mezz’aria!',
+      dorme: 'Duck dorme. Proprio adesso.',
+      pallina: 'Tiro la pallina di Duck dritta sull’alieno. Questa volta Duck si alza.',
+      chiama: 'DUCK! L’antenna! Prendi l’antenna!',
+      giornale: 'Agito il giornale. Duck sa benissimo cosa vuol dire e salta su.',
+      solo: 'Duck apre un occhio: c’è odore di alieno.',
+      bau: 'BAU! BAU!',
+      ahia: 'La mia antenna! Senza antenna non ho segnale!',
+      persa: 'Connessione persa. Riprovo più tardi.',
+      fine: 'Ecco perché nessuno ha mai visto un alieno: i Jack Russell li prendono prima.'
     },
     fine: {
       titolo: 'Fine',
@@ -139,13 +172,13 @@
     }
   } : {
     titolo: 'An early-2000s point-and-click adventure',
-    aiuto: 'Pick a verb, then something in the room.',
+    aiuto: 'Pick an action, then something in the room.',
     musica: 'Music', esci: 'Back to 2026',
-    scena: 'A room in the early 2000s. On the left, a stereo, a dog asleep on a rug, a «Back to the Future» poster and a bookshelf. In the middle, an «Under construction» poster, a wall clock and a desk with a CRT monitor, a modem, a moka pot and a mug; a newspaper on the floor. On the right, a window on Vesuvius at sunset, with an umbrella pine and the lights of the towns by the sea.',
+    scena: 'A room in the early 2000s. On the left, a stereo, Duck, a Jack Russell asleep on a rug, a «Back to the Future» poster and a bookshelf. In the middle, an «Under construction» poster, a wall clock and a desk with a computer and its CRT monitor, a modem, a moka pot and a mug; a newspaper on the floor. On the right, a window on Vesuvius at sunset, with an umbrella pine and the lights of the towns by the sea.',
     verbi: { guarda: 'Look at', prendi: 'Pick up', usa: 'Use', parla: 'Talk to' },
-    gruppi: { verbi: 'Verbs', stanza: 'In the room', tasca: 'Inventory' },
+    gruppi: { verbi: 'Actions', stanza: 'In the room', tasca: 'Inventory' },
     vuota: 'Pockets empty.', vai: 'Walk to', con: 'on',
-    nomi: { finestra: 'window', poster: '«Under construction» poster', film: '«Back to the Future» poster', libro: 'Zeldman’s book', monitor: 'monitor', moka: 'moka pot', tazza: 'mug', tazzaPiena: 'mug of coffee', tazzaVuota: 'empty mug', orologio: 'clock', modem: 'modem', cane: 'dog', radio: 'stereo', giornale: 'newspaper' },
+    nomi: { finestra: 'window', poster: '«Under construction» poster', film: '«Back to the Future» poster', libro: 'Zeldman’s book', monitor: 'computer', moka: 'moka pot', tazza: 'mug', tazzaPiena: 'mug of coffee', tazzaVuota: 'empty mug', orologio: 'clock', modem: 'modem', cane: 'Duck', antenna: 'alien antenna', radio: 'stereo', giornale: 'newspaper' },
     inizio: 'The early 2000s. My first website fails validation. Let’s see what can be done.',
     base: {
       guarda: ['Nothing special.'],
@@ -183,7 +216,7 @@
         sfoglia: 'A brick of a book on web standards. It needs reading, not skimming.',
         leggi: 'I read it in one go. HTML for structure, CSS for presentation, tables only for data. Now I know what to do.',
         sonno: 'I read three lines and my eyes close. Coffee first.',
-        letto: 'I’ve already read it. Now it’s the monitor’s turn.',
+        letto: 'I’ve already read it. Now it’s the computer’s turn.',
         usa: 'First I’ll pick it up.',
         parla: 'I only talk to books after midnight.'
       },
@@ -194,7 +227,7 @@
         sveglio: 'I’m awake now, but the page still stands on scaffolding made of tables. I need a good book.',
         nonLetto: 'I run the validator: 147 errors. I’ve got the book, but I haven’t read it yet.',
         dopo: 'I reload it just to see the badges again.',
-        prendi: 'It’s a 17-inch CRT. It weighs more than the desk.',
+        prendi: 'The monitor is a 17-inch CRT. It weighs more than the desk.',
         parla: '«Please, work in every browser.» It isn’t listening.',
         caffeManca: 'I run the validator: 147 errors. I’ve got the book, but without coffee I won’t make it past page two.',
         tazza: 'An empty mug won’t validate anything. I’ll fill it first.',
@@ -226,7 +259,7 @@
       },
       orologio: {
         guarda: 'It stopped at three o’clock years ago, but it’s still right twice a day.',
-        giusto: 'It’s three o’clock sharp: today the clock is right. I’ll mark the date.',
+        dopo: 'Now I know why it stopped at three.',
         prendi: 'I’ll leave it there. Sooner or later it’ll be right again.',
         usa: 'I give it a tap. The hands don’t move, but at least I tried.',
         parla: 'I ask it the time. It’s only right twice a day, and this isn’t one of those times.'
@@ -238,12 +271,19 @@
         parla: 'I talk to it and it whistles back. According to the newspaper, it’s aliens.'
       },
       cane: {
-        guarda: 'The dog. It has been asleep on the rug since I started the site. Now and then it dreams and paddles its paws.',
-        prendi: 'It weighs twenty kilos and has decided the rug is its own.',
-        usa: 'I throw it a ball. It doesn’t get up: power-saving mode.',
-        parla: 'I explain the difference between div and table. It wags its tail: anything is fine by the dog.',
-        giornale: 'It knows exactly what a newspaper is for. Better not.',
-        tazza: 'It sniffs the mug and goes back to sleep. Coffee isn’t for dogs.'
+        guarda: 'Duck, my Jack Russell, has been asleep on the rug since I started the site. Now and then Duck dreams and paddles.',
+        dopo: 'Duck is asleep with the antenna between the paws, dreaming of more aliens.',
+        prendi: 'Only six kilos, but the rug belongs to Duck.',
+        usa: 'I throw a ball. Duck doesn’t get up: power-saving mode.',
+        parla: 'I explain the difference between div and table. Duck wags happily: anything is fine.',
+        giornale: 'Duck knows exactly what a newspaper is for. Better not.',
+        tazza: 'Duck sniffs the mug and goes back to sleep. Coffee isn’t for dogs.'
+      },
+      antenna: {
+        guarda: 'An alien antenna. Duck won’t let go of it, and won’t give it back.',
+        prendi: 'Duck growls without waking up. The antenna belongs to Duck now.',
+        usa: 'I try to tune it in: all I hear is the modem whistling. So the newspaper was right.',
+        parla: '«Hello?» A distant voice answers: «I’ll try again later.»'
       },
       radio: {
         guarda: 'A stereo with a burned CD. On it, in marker: «music for working».',
@@ -262,8 +302,33 @@
         ],
         prendi: 'Got it. Incredible news deserves to be kept.',
         usa: 'First I’ll pick it up.',
-        parla: 'I read the headlines aloud. The dog lifts one ear.'
+        parla: 'I read the headlines aloud. Duck lifts one ear.'
       }
+    },
+    alieno: {
+      chi: 'Alien',
+      tre: 'Three o’clock: for once the clock is right. Hey… the hands are moving!',
+      arriva: 'That one isn’t behind Vesuvius. It’s right outside.',
+      klaatu: 'Klaatu barada nikto. Take me to your webmaster.',
+      sonoIo: 'I’m the webmaster. More or less.',
+      poster: 'Under construction? According to our records, this planet was scheduled for demolition to make way for a hyperspace bypass.',
+      sito: 'It’s just my website. The planet is fine as it is.',
+      esemplare: 'A human who cares about web standards. Our 2026 archives list very few of them: we need a specimen.',
+      giu: 'Hey! Put me down!',
+      lento: 'Teleport at 3%. Why is it so slow?',
+      modem: 'The modem is using the phone line. It runs at 56k.',
+      aiuto: 'If only Duck would wake up…',
+      lassu: 'I can’t reach it from up here.',
+      ora: 'Not now: I’m floating in mid-air!',
+      dorme: 'Duck is asleep. Right now, of all times.',
+      pallina: 'I throw Duck’s ball straight at the alien. This time Duck gets up.',
+      chiama: 'DUCK! The antenna! Get the antenna!',
+      giornale: 'I wave the newspaper. Duck knows exactly what that means and leaps up.',
+      solo: 'Duck opens one eye: something smells of alien.',
+      bau: 'WOOF! WOOF!',
+      ahia: 'My antenna! Without my antenna I have no signal!',
+      persa: 'Connection lost. I’ll try again later.',
+      fine: 'That’s why nobody has ever seen an alien: Jack Russells catch them first.'
     },
     fine: {
       titolo: 'The End',
@@ -590,6 +655,7 @@
     // orologio da parete, con la sua ombra
     for (let yq = -9; yq <= 9; yq++) for (let xq = -9; xq <= 9; xq++) if (Math.hypot(xq, yq) <= 9) r(f, 163.5 + xq / Q, 43 + yq / Q, .5, .5, 'rgba(18,8,22,.12)');
     f.drawImage(orologioParete, 159.5, 37.5, 10, 10);
+    f.globalAlpha = .45; f.drawImage(coniglio, 173, 44.5, 6, 5); f.drawImage(uovo, 180, 45.5, 3, 4); f.globalAlpha = 1;
     // una mensola di libri, larga circa 1,4 m, con l'ombra sul muro, sotto il poster del film
     [80].forEach(y => {
       ombra(f, 17, y + 3, 50, 2, .5); ombra(f, 17, y + 5, 50, 1, .25);
@@ -820,8 +886,8 @@
     });
     // felpa con la zip aperta: maniche, corpo, cappuccio, tasca a marsupio
     b.poli(OM.felpaS, [9, 22], [23, 22], [24, 27], [8, 27]);
-    b.tratto(OM.felpa, 6, [5, 30], [4.5, 53]); b.tratto(OM.felpa, 6, [27, 30], [27.5, 53]);
-    b.tratto(OM.felpaD, 1.2, [2, 32], [1.8, 54]); b.tratto(OM.felpaL, 1.2, [30, 32], [30.2, 54]);
+    b.tratto(OM.felpa, 6, [5, 30], [4.5, 53]); b.tratto(OM.felpa, 6, [27, 30], [27.3, 41.5]);
+    b.tratto(OM.felpaD, 1.2, [2, 32], [1.8, 54]); b.tratto(OM.felpaL, 1.2, [30, 32], [30.1, 41]);
     b.poli(OM.felpa, [6, 26], [11, 23], [21, 23], [26, 26], [25.5, 58], [6.5, 58]);
     b.poli(OM.felpaS, [6.5, 30], [8.5, 30], [8, 58], [6.5, 58]); b.poli(OM.felpaL, [23.5, 30], [25.5, 30], [25.5, 58], [24, 58]);
     b.poli(OM.maglia, [12.5, 23], [19.5, 23], [19, 56], [13, 56]); b.px(OM.magliaL, 17, 26, 1, 28);
@@ -831,14 +897,15 @@
     b.poli(OM.felpaS, [25, 44], [20, 42], [20, 51], [25, 51]); b.poli(OM.felpa, [24, 45], [20.5, 43.5], [20.5, 50], [24, 50]);
     for (let a = 7; a < 25; a += 2) b.px(OM.felpaS, a, 54, 1, 4);
     b.px(OM.felpaD, 6, 57, 20, 1);
-    [[2, 50], [25, 50]].forEach(([a, c]) => { for (let k = 0; k < 6; k += 2) b.px(OM.felpaS, a + k, c, 1, 4); b.px(OM.felpaD, a, c + 4, 6, 1); });
-    b.px(OM.felpaS, 3, 39, 3, 1); b.px(OM.felpaS, 4, 41, 2, 1); b.px(OM.felpaS, 26, 40, 3, 1);
+    [[2, 50], [24.5, 40.5]].forEach(([a, c]) => { for (let k = 0; k < 6; k += 2) b.px(OM.felpaS, a + k, c, 1, 4); b.px(OM.felpaD, a, c + 4, 6, 1); });
+    b.px(OM.felpaS, 3, 39, 3, 1); b.px(OM.felpaS, 4, 41, 2, 1); b.px(OM.felpaS, 26, 36, 3, 1);
     // mani
-    b.ell(OM.pelle, 4.5, 58, 2.6, 3.4); b.ell(OM.pelle, 27.5, 58, 2.6, 3.4); b.px(OM.pelleS, 2, 57, 1, 3); b.px(OM.pelleL, 29, 57, 1, 3);
+    b.ell(OM.pelle, 4.5, 58, 2.6, 3.4); b.px(OM.pelleS, 2, 57, 1, 3);
     testaFronteHD(b, parla);
   });
-  // Di profilo, verso destra. passo: quanto sono aperte le gambe; braccio: dove arriva la mano; alza: la gamba di dietro che passa.
-  const latoHD = (passo, braccio, alza) => pixelArt(32, 120, tavOmino, x => {
+  // Di profilo, verso destra. passo: quanto sono aperte le gambe; braccio: dove arriva la mano; alza: la gamba di dietro che passa;
+  // corto: il braccio che arriva al gomito, quello davanti verso destra e quello dietro verso sinistra.
+  const latoHD = (passo, braccio, alza, corto) => pixelArt(32, 120, tavOmino, x => {
     const b = pennelli(x);
     const gamba = (col, ombra, piede, ginocchio) => {
       b.tratto(col, 8, [16, 62], ginocchio, piede);
@@ -852,7 +919,8 @@
     else { gamba(OM.jeansS, OM.jeansD, [16 - dx, 112], [16 - dx * .45, 87]); gamba(OM.jeans, OM.jeansS, [16 + dx, 112], [16 + dx * .45, 87]); }
     for (let y = 104; y < 111; y += 3) b.px(OM.jeansS, 13 + (alza ? 0 : dx), y, 6, 1);
     // braccio dietro
-    b.tratto(OM.felpaD, 5, [15, 29], [15 - braccio * .5, 42], [15 - braccio, 54]); b.ell(OM.pelleS, 15 - braccio, 57, 2.3, 3);
+    if (corto === 'dietro') b.tratto(OM.felpaD, 5, [15, 29], [15 - braccio * .5, 41]);
+    else { b.tratto(OM.felpaD, 5, [15, 29], [15 - braccio * .5, 42], [15 - braccio, 54]); b.ell(OM.pelleS, 15 - braccio, 57, 2.3, 3); }
     // corpo con il cappuccio sulla schiena
     b.ell(OM.felpaS, 10.5, 25, 3.5, 4);
     b.poli(OM.felpa, [10, 24], [21, 24], [22, 58], [9.5, 58]);
@@ -862,10 +930,16 @@
     for (let a = 10; a < 22; a += 2) b.px(OM.felpaS, a, 54, 1, 4);
     b.px(OM.felpaD, 9.5, 57, 13, 1);
     // braccio davanti, con il polsino a coste
-    b.tratto(OM.felpa, 5.5, [16, 29], [16 + braccio * .5, 42], [16 + braccio, 53]);
-    b.tratto(OM.felpaL, 1.2, [18.5, 31], [18.5 + braccio * .5, 42], [18 + braccio, 52]);
-    b.tratto(OM.felpaS, 4.5, [16 + braccio * .95, 51], [16 + braccio, 54]);
-    b.ell(OM.pelle, 16 + braccio, 57.5, 2.4, 3); b.px(OM.pelleL, Math.round(17 + braccio), 56, 1, 3);
+    if (corto === 'davanti') {
+      b.tratto(OM.felpa, 5.5, [16, 29], [16 + braccio * .5, 41]);
+      b.tratto(OM.felpaL, 1.2, [18.5, 31], [18.3 + braccio * .5, 40]);
+      b.tratto(OM.felpaS, 4.5, [16 + braccio * .46, 40.5], [16 + braccio * .5, 42]);
+    } else {
+      b.tratto(OM.felpa, 5.5, [16, 29], [16 + braccio * .5, 42], [16 + braccio, 53]);
+      b.tratto(OM.felpaL, 1.2, [18.5, 31], [18.5 + braccio * .5, 42], [18 + braccio, 52]);
+      b.tratto(OM.felpaS, 4.5, [16 + braccio * .95, 51], [16 + braccio, 54]);
+      b.ell(OM.pelle, 16 + braccio, 57.5, 2.4, 3); b.px(OM.pelleL, Math.round(17 + braccio), 56, 1, 3);
+    }
     // testa di profilo
     b.poli(OM.pelleS, [13, 18], [19, 18], [19, 25], [13, 25]);
     b.ell(OM.pelle, 15.5, 11.5, 7, 8.5);
@@ -918,24 +992,58 @@
     b.poli('#e83a48', [5.8, 10.4], [12.4, 10.4], [12.8, 14.5], [11.5, 17.2], [9.2, 18.4], [7, 17.2], [5.6, 14.5]);
     b.px('#8e1020', 9, 11, 1, 6); b.px('#ff6a74', 7, 12, 1, 3); b.px('#ff6a74', 11, 12, 1, 2);
   });
-  // Il cane dorme acciambellato sul tappeto, il muso sulle zampe; respira piano.
-  const caneHD = fiato => pixelArt(48, 20, ['#c08a4a', '#8a5a30', '#6e4424', '#d9a466', '#ecd2a4', '#c9ab7c', '#6a4224', '#2a1a14', '#1d1418', '#a0703c'], x => {
-    const b = pennelli(x);
-    b.tratto('#a0703c', 3, [44, 15.5], [46.5, 12.5], [43.5, 17.5], [36, 18]);
-    b.ell('#c08a4a', 27, 12.5 - fiato * .3, 17, 6.6 + fiato * .5);
-    b.ell('#d9a466', 28, 9 - fiato * .3, 13, 2.8);
-    b.ell('#8a5a30', 27, 16.8, 15, 2.2);
-    b.ell('#c08a4a', 38, 13, 6, 4.6); b.tratto('#8a5a30', 1, [33, 15.5], [36, 17.4], [41, 17.4], [43.5, 15]);
-    b.ell('#ecd2a4', 16, 14.5, 4.5, 3.2);
-    b.ell('#ecd2a4', 6, 18, 5, 1.8); b.ell('#ecd2a4', 14, 18.4, 4, 1.5); b.px('#c9ab7c', 3, 18, 6, 1); b.px('#c9ab7c', 11, 18, 4, 1);
-    b.ell('#c08a4a', 9.5, 11.5, 7, 5.5);
-    b.ell('#ecd2a4', 4.5, 14, 4.2, 2.9);
-    b.ell('#d9a466', 10, 9, 4, 2);
+  // Duck, un Jack Russell: bianco, la testa fulva con l'orecchio piegato, una macchia sulla schiena, il collare rosso.
+  const JR = ['#efe8dc', '#fbf8f2', '#cfc5b4', '#a99d8a', '#c98a3c', '#8e5a24', '#e0a85a', '#1d1418', '#fbf6ee', '#2a1a14', '#e0707a', '#c8322a', '#ffd98a', '#6a4a3a'];
+  // Acciambellato sul tappeto, il muso sulle zampe; respira piano.
+  const caneHD = fiato => pixelArt(48, 20, JR, x => {
+    const b = pennelli(x), y = -fiato * .3;
+    b.tratto('#cfc5b4', 3, [44, 15.5], [46.5, 12.5], [43.5, 17.5], [36, 18]);
+    b.ell('#efe8dc', 27, 12.5 + y, 17, 6.6 + fiato * .5);
+    b.ell('#fbf8f2', 26, 8.6 + y, 12, 2.4);
+    b.ell('#cfc5b4', 27, 17, 15, 2);
+    b.ell('#c98a3c', 34, 9.4 + y, 6.5, 3.4); b.ell('#e0a85a', 33, 8 + y, 3.4, 1.1);
+    b.ell('#efe8dc', 38.5, 13.5, 5.5, 4); b.tratto('#cfc5b4', 1, [33, 15.5], [36, 17.4], [41, 17.4], [43.5, 15]);
+    b.ell('#efe8dc', 6, 18, 5, 1.8); b.ell('#efe8dc', 14, 18.4, 4, 1.5); b.px('#cfc5b4', 3, 18.6, 6, .8); b.px('#cfc5b4', 11, 18.8, 4, .8);
+    b.ell('#efe8dc', 9.5, 11.5, 7, 5.5);
+    b.ell('#efe8dc', 4.5, 14, 4.2, 2.9); b.px('#cfc5b4', 1.5, 15.8, 6, .8);
+    b.ell('#c98a3c', 10.5, 9.6, 5.2, 3.8); b.ell('#e0a85a', 11, 7.6, 2.8, .9);
+    b.tratto('#2a1a14', 1, [6.6, 11.2], [8.2, 11.8], [9.8, 11.2]);
     b.ell('#1d1418', 1.4, 12.8, 1.4, 1.1);
-    b.tratto('#2a1a14', 1, [7, 11], [8.5, 11.6], [10, 11]);
-    b.poli('#6a4224', [10, 7], [14.5, 6.5], [17, 9], [16, 14], [13.5, 13.5], [12.5, 10]);
-    b.px('#8a5a30', 14, 11, 1, 2);
+    b.poli('#8e5a24', [10, 6.4], [14.6, 6], [16.2, 9.4], [13.6, 11.2], [12.4, 8.8]);
+    b.tratto('#c8322a', 1.5, [15.6, 6.4], [17, 15.2]); b.px('#ffd98a', 16.4, 15, 1.2, 1.2);
   });
+  // In piedi, di profilo verso destra: 44 × 30 a mezzi pixel, cioè 22 × 15 nella stanza. zampe: di quanto si allungano
+  // in avanti le quattro zampe (dietro lontana, dietro vicina, davanti lontana, davanti vicina); salto: il corpo si inclina.
+  const jrHD = (zampe, bocca, salto) => pixelArt(44, 30, JR, x => {
+    const b = pennelli(x);
+    x.translate(0, 2);
+    if (salto) { x.translate(22, 14); x.rotate(-.42); x.translate(-22, -14); }
+    const gamba = (col, hx, dx) => { const py = 27 - Math.abs(dx) * .25; b.tratto(col, 2.6, [hx, 15.5], [hx + dx * .4, 21], [hx + dx, py]); b.ell(col, hx + dx + .5, py, 1.6, 1); };
+    gamba('#cfc5b4', 10, zampe[0]); gamba('#cfc5b4', 30.5, zampe[2]);
+    b.tratto('#efe8dc', 2.2, [9.5, 10], [7.4, 5], [7.8, 3]);
+    b.ell('#efe8dc', 12, 13.5, 4.6, 4.4);
+    b.ell('#efe8dc', 21, 12.8, 12, 5.2);
+    b.ell('#fbf8f2', 21, 9, 9, 1.3);
+    b.ell('#cfc5b4', 21, 16.8, 8.5, 1.5);
+    b.ell('#c98a3c', 13.5, 10, 4.8, 3); b.ell('#e0a85a', 13.5, 8.4, 2.6, .8);
+    b.ell('#efe8dc', 32, 13, 4.4, 5);
+    gamba('#efe8dc', 12.5, zampe[1]); gamba('#efe8dc', 33, zampe[3]);
+    b.poli('#efe8dc', [29.5, 9], [34.5, 4.5], [38.5, 7.5], [35.5, 14]);
+    b.ell('#efe8dc', 37, 6.6, 4.6, 4.2);
+    b.poli('#efe8dc', [38.5, 6], [43.6, 7.8], [43.6, 10.4], [38.5, 10.8]);
+    b.px('#cfc5b4', 39, 10.4, 4.4, .6);
+    b.ell('#c98a3c', 36, 5.6, 3.8, 3.4); b.ell('#e0a85a', 36.6, 3.6, 2, .8);
+    b.poli('#8e5a24', [33.2, 2.6], [37.4, 1.6], [38.4, 4.6], [35.6, 5.6]);
+    b.ell('#1d1418', 39.2, 6, .9, .9); b.px('#fbf6ee', 39, 5.4, .6, .6);
+    b.ell('#1d1418', 43.3, 8.3, 1, .9);
+    if (bocca) { b.poli('#2a1a14', [39.6, 9.6], [43.8, 9.6], [43, 12.6], [40, 11.2]); b.px('#e0707a', 40.8, 11.2, 1.6, 1); }
+    else b.tratto('#6a4a3a', .6, [40, 10], [43, 9.8]);
+    b.tratto('#c8322a', 1.6, [33.6, 7.6], [35.4, 12.6]); b.px('#ffd98a', 35, 12.8, 1.2, 1.2);
+  });
+  const ZAMPE = { fermo: [0, 0, 0, 0], corsa0: [-5, -3, 5, 6], corsa1: [4, 5, -4, -3], salto: [-6, -5, 7, 8] };
+  const jrDx = { fermo: jrHD(ZAMPE.fermo), abbaia: jrHD(ZAMPE.fermo, true), corsa: [jrHD(ZAMPE.corsa0), jrHD(ZAMPE.corsa1)], salto: jrHD(ZAMPE.salto, true, true) };
+  const jrSx = { fermo: specchia(jrDx.fermo), abbaia: specchia(jrDx.abbaia), corsa: jrDx.corsa.map(specchia), salto: specchia(jrDx.salto) };
+  [jrDx, jrSx].forEach(set => [set.fermo, set.abbaia, ...set.corsa, set.salto].forEach(bordoLuce));
   const cane = [caneHD(0), caneHD(1)];
   cane.forEach(bordoLuce);
   // La DeLorean del poster, 40 × 15 a mezzi pixel.
@@ -966,13 +1074,31 @@
     b.ell('#22182b', 22, 15, 15, 1.8);
   });
   // L'orologio fermo alle tre: cornice nera, quadrante crema, tacche e lancette, perno rosso.
-  const orologioParete = pixelArt(20, 20, ['#1d1a1d', '#4a4448', '#ece2ca', '#fbf4e4', '#cfc3a6', '#6a6470', '#c8322a'], x => {
+  // minuti e ore: angoli delle lancette, da mezzogiorno in senso orario.
+  const orologioHD = (minuti, ore) => pixelArt(20, 20, ['#1d1a1d', '#4a4448', '#ece2ca', '#fbf4e4', '#cfc3a6', '#6a6470', '#c8322a'], x => {
     const b = pennelli(x);
     b.ell('#1d1a1d', 10, 10, 9.6, 9.6); b.ell('#4a4448', 9.4, 9.4, 8.8, 8.8); b.ell('#1d1a1d', 10, 10, 8.6, 8.6);
     b.ell('#cfc3a6', 10, 10, 7.6, 7.6); b.ell('#ece2ca', 9.6, 9.6, 7, 7); b.ell('#fbf4e4', 7.5, 7, 3.2, 2.6);
     [[9.5, 3, 1, 2], [9.5, 15.5, 1, 2], [3, 9.5, 2, 1], [15.5, 9.5, 2, 1]].forEach(([a, c, w, h]) => b.px('#6a6470', a, c, w, h));
-    b.tratto('#1d1a1d', 1.6, [10, 10], [14.5, 10]); b.tratto('#1d1a1d', 1.1, [10, 10], [10, 4.2]);
+    b.tratto('#1d1a1d', 1.6, [10, 10], [10 + Math.sin(ore) * 4.5, 10 - Math.cos(ore) * 4.5]); b.tratto('#1d1a1d', 1.1, [10, 10], [10 + Math.sin(minuti) * 5.8, 10 - Math.cos(minuti) * 5.8]);
     b.px('#c8322a', 9.5, 9.5, 1, 1);
+  });
+  const orologioParete = orologioHD(0, Math.PI / 2);
+  // le lancette impazzite: due giri dei minuti e uno delle ore, poi di nuovo le tre
+  const lancette = Array.from({ length: 24 }, (_, i) => orologioHD(i / 12 * Math.PI * 2, Math.PI / 2 + i / 24 * Math.PI * 2));
+  // il coniglio e l'uovo, come nel piè di pagina del sito
+  const coniglio = pixelArt(12, 10, ['#efe9de', '#c9c0b0', '#e8a0a8', '#1d1418', '#a89e8c', '#ffffff'], x => {
+    const b = pennelli(x);
+    b.ell('#c9c0b0', 7.2, 7, 4.2, 2.8); b.ell('#efe9de', 7, 6.6, 4, 2.6);
+    b.ell('#efe9de', 3, 5, 2.4, 2);
+    b.tratto('#efe9de', 1.2, [3.6, 3.6], [5.2, .8]); b.tratto('#c9c0b0', 1.1, [4.6, 3.8], [7, 1.2]); b.px('#e8a0a8', 4.6, 1.6, .6, 1.2);
+    b.ell('#ffffff', 11, 6, 1.1, 1.1);
+    b.px('#1d1418', 2.2, 4.4, .8, .8); b.px('#e8a0a8', .8, 5.4, .6, .6);
+    b.px('#a89e8c', 3, 9, 3, .8); b.px('#a89e8c', 8.5, 9, 3, .8);
+  });
+  const uovo = pixelArt(6, 8, ['#efe6d2', '#c9bea4', '#fffaf0', '#a89a7c'], x => {
+    const b = pennelli(x);
+    b.ell('#c9bea4', 3, 4.4, 2.6, 3.4); b.ell('#efe6d2', 3.3, 4.2, 2.2, 3.1); b.px('#fffaf0', 3.6, 1.8, 1, 1); b.px('#a89a7c', 1.6, 5, .6, .6);
   });
   // Lo stereo portatile: maniglia cromata, griglie delle casse, piastra a cassette con i tasti.
   const stereo = pixelArt(52, 30, ['#1d1b21', '#2d2b33', '#3a3742', '#5a5664', '#6e6a78', '#8a8696', '#b9bcc6', '#e6e8ee', '#c8322a', '#14131a'], x => {
@@ -1049,10 +1175,78 @@
     b.ell('#c9d1d9', 6, 4.6, 5.6, 1.6); b.px('#8c939c', 1, 5, 10, .8);
     [3, 6, 9].forEach(a => b.px('#ffd98a', a - .5, 6.2, 1, 1));
   });
+  // L'alieno: testa a goccia, occhi a mandorla, antenna, tuta argento; guarda verso sinistra. Disegnato su 36 × 58
+  // e ingrandito di 1,3 prima di riportarlo alla tavolozza: 48 × 76 a mezzi pixel, cioè 24 × 38 nella stanza.
+  const AL = ['#8fdc6e', '#5fae55', '#3f7a3c', '#c4f0a0', '#0d0b12', '#fbf6ee', '#c9d1d9', '#8c939c', '#eef3f7', '#6c727c', '#3a3e4a', '#ffd98a', '#d4202c', '#8e1020', '#7dffb0', '#e8ff7a', '#b8e04a', '#2a3a22', '#ffffff'];
+  const alieni = new Map();
+  const alienoHD = (antenna, mira, parla) => {
+    const chiave = `${+antenna}${+mira}${+parla}`;
+    if (alieni.has(chiave)) return alieni.get(chiave);
+    const img = pixelArt(48, 76, AL, x => {
+      const b = pennelli(x);
+      x.scale(1.3, 1.3);
+      b.px('#8c939c', 15, 46, 3.4, 7); b.px('#c9d1d9', 21.5, 46, 3.4, 7);
+      b.poli('#3a3e4a', [12.4, 52.5], [18.6, 52.5], [18.6, 56], [12, 56]); b.poli('#3a3e4a', [19.4, 52.5], [25.4, 52.5], [25.4, 56], [19, 56]);
+      b.px('#6c727c', 13, 52.5, 5, .6); b.px('#6c727c', 20, 52.5, 5, .6);
+      b.tratto('#8c939c', 2.6, [26.5, 35], [28.4, 43]); b.ell('#5fae55', 28.6, 44.6, 1.5, 1.5);
+      b.poli('#c9d1d9', [14, 33], [26, 33], [27.8, 46.5], [12.2, 46.5]);
+      b.poli('#8c939c', [14, 33], [16, 33], [14.6, 46.5], [12.2, 46.5]);
+      b.poli('#eef3f7', [24.4, 33], [26, 33], [27.8, 46.5], [26.2, 46.5]);
+      b.px('#ffd98a', 12.6, 42, 15, 1.4); b.px('#3a3e4a', 19, 41.8, 2, 1.8);
+      b.ell('#d4202c', 21.5, 37.4, 1.6, 1.6); b.px('#ffd98a', 21, 37, 1, 1);
+      b.tratto('#6c727c', 1.4, [14.6, 33.4], [25.4, 33.4]);
+      b.px('#5fae55', 18.5, 30, 3, 3.4);
+      b.ell('#8fdc6e', 20, 20.5, 9.5, 8.4);
+      b.poli('#8fdc6e', [11.5, 22], [28.5, 22], [22.6, 31.2], [17.4, 31.2]);
+      b.poli('#5fae55', [11, 18], [12.6, 14.6], [13.2, 24], [17.6, 31.2], [15, 29.6], [11.2, 24]);
+      b.ell('#c4f0a0', 24.4, 15, 3, 1.5);
+      b.poli('#0d0b12', [11.4, 20.6], [14, 18.4], [18.2, 20], [15.8, 23.6], [12.4, 22.9]);
+      b.poli('#0d0b12', [21, 20.2], [24.6, 18.6], [26.8, 20], [24.6, 23.4], [21.8, 22.8]);
+      b.px('#fbf6ee', 13.2, 19.4, 1, 1); b.px('#fbf6ee', 22.4, 19.4, 1, 1);
+      if (parla) b.ell('#2a3a22', 19.4, 27.6, 1.4, 1.1); else b.px('#2a3a22', 18.2, 27.4, 2.6, .7);
+      if (antenna) { b.tratto('#5fae55', 1, [20, 12.8], [21.6, 7.4], [24, 4]); b.ell('#b8e04a', 24.6, 3, 2.4, 2.4); b.ell('#e8ff7a', 24.3, 2.7, 1.7, 1.7); b.px('#ffffff', 23.6, 2, .8, .8); }
+      else b.ell('#3f7a3c', 20.2, 12.6, 1.2, .9);
+      // il braccio davanti: lungo il fianco, o teso con la pistola a raggi
+      if (mira) {
+        b.tratto('#c9d1d9', 2.8, [14.4, 35], [9.6, 36.6], [6, 36.8]);
+        b.px('#8e1020', 4.4, 36.2, 1.3, 2.6); b.ell('#d4202c', 3.6, 35.2, 2.9, 1.5);
+        b.px('#ffd98a', 2, 33.9, .7, 2.6); b.px('#ffd98a', 3.4, 33.9, .7, 2.6); b.px('#8e1020', 4.8, 33.2, 1.6, .8);
+        b.ell('#7dffb0', 1, 35.2, 1, 1); b.ell('#8fdc6e', 5.6, 37, 1.6, 1.6);
+      } else { b.tratto('#c9d1d9', 2.8, [14.2, 35], [12, 43]); b.ell('#8fdc6e', 11.8, 44.6, 1.6, 1.6); }
+    });
+    bordoLuce(img);
+    alieni.set(chiave, img);
+    return img;
+  };
+  [0, 1].forEach(a => [0, 1].forEach(m => [0, 1].forEach(p => alienoHD(a, m, p))));
+  // Il disco volante visto da vicino, con il pilota nella cupola e le luci che si alternano. 48 × 24 a mezzi pixel.
+  const ufoVicinoHD = accese => pixelArt(48, 24, ['#a8e0ff', '#e2f4ff', '#c9d1d9', '#8c939c', '#6c727c', '#eef3f7', '#ffd98a', '#ff6a4a', '#7dffb0', '#5fae55', '#0d0b12', '#4a5060'], x => {
+    const b = pennelli(x);
+    b.ell('#a8e0ff', 24, 8, 8.5, 7);
+    b.ell('#5fae55', 24, 9.5, 3, 3.6); b.px('#0d0b12', 22.4, 8.6, 1.2, .8); b.px('#0d0b12', 24.6, 8.6, 1.2, .8);
+    b.ell('#e2f4ff', 21, 4.6, 2.6, 1.4);
+    b.ell('#8c939c', 24, 16.4, 20, 3.4);
+    b.ell('#c9d1d9', 24, 14, 23, 4.6);
+    b.ell('#eef3f7', 22, 12.4, 17, 1.4);
+    b.px('#6c727c', 2, 15.4, 44, .8);
+    [7, 15.5, 24, 32.5, 41].forEach((a, k) => b.ell((k + accese) % 2 ? '#ffd98a' : '#ff6a4a', a, 15.8, 1.3, 1));
+    b.ell('#4a5060', 24, 19.4, 6, 1.6); b.ell('#7dffb0', 24, 20, 4, 1.2);
+  });
+  const ufoVicino = [ufoVicinoHD(0), ufoVicinoHD(1)];
+  // l'antenna dell'alieno, da sola: 12 × 6 a mezzi pixel
+  const antennaHD = pixelArt(12, 6, ['#5fae55', '#3f7a3c', '#b8e04a', '#e8ff7a', '#ffffff'], x => {
+    const b = pennelli(x);
+    b.tratto('#5fae55', 1, [.8, 4.4], [5, 3.6], [8, 3]); b.ell('#b8e04a', 9.4, 2.8, 2.3, 2.3); b.ell('#e8ff7a', 9.1, 2.5, 1.6, 1.6); b.px('#ffffff', 8.4, 1.8, .8, .8);
+  });
+  const antennaSx = specchia(antennaHD);
   const fermo = fronteHD(false), fermoParla = fronteHD(true);
-  const destra = [[1, 5, false], [0, 1, true], [1, -3, false], [0, 1, true]].map(([p, br, al]) => latoHD(p, br, al));
-  const sinistra = destra.map(specchia);
+  const passiLato = [[1, 5, false], [0, 1, true], [1, -3, false], [0, 1, true]];
+  const destra = passiLato.map(([p, br, al]) => latoHD(p, br, al, 'davanti'));
+  const sinistra = passiLato.map(([p, br, al]) => specchia(latoHD(p, br, al, 'dietro')));
   [fermo, fermoParla, ...destra, ...sinistra].forEach(bordoLuce);
+  // la sagoma verde del personaggio preso dal raggio
+  const alone = crea('canvas', { width: fermo.width, height: fermo.height });
+  { const x = alone.getContext('2d'); x.drawImage(fermo, 0, 0); x.globalCompositeOperation = 'source-in'; x.fillStyle = '#7dffb0'; x.fillRect(0, 0, alone.width, alone.height); }
   const zeta = ['zzz', '..z', '.z.', 'zzz'], coloriZeta = { z: '#e9dcc8' };
 
   // Lo schermo a mezzi pixel: una finestra di Windows di allora con la barra del titolo, le icone e il testo;
@@ -1086,6 +1280,32 @@
   };
 
   const DURATA_UFO = { passa: 2600, via: 3400 };
+  // Il raggio traente: un cono verde a strati, più denso al centro, con il bordo retinato, le fasce che scendono,
+  // le scintille che cadono e una pozza di luce sul pavimento.
+  const raggio = (x0, y0, x1, y1, w0, w1, forza, t) => {
+    g.globalCompositeOperation = 'lighter';
+    forza *= .92 + .08 * Math.sin(t / 70);
+    const verde = a => `rgba(90,255,150,${(a * forza).toFixed(3)})`, px = v => Math.round(v * Q) / Q;
+    for (let yq = Math.round(y0 * Q); yq < y1 * Q; yq++) {
+      const y = yq / Q, k = (y - y0) / (y1 - y0), cx = x0 + (x1 - x0) * k, w = w0 + (w1 - w0) * k;
+      const fascia = ((yq - Math.floor(t / 30)) % 10 + 10) % 10 < 3 ? .06 : 0;
+      [[1.18, .05, true], [1, .07], [.62, .08], [.26, .12]].forEach(([f, alfa, retino]) => {
+        if (retino && yq % 2) return;
+        const l = px(w * f);
+        r(g, px(cx - l / 2), y, l, .5, verde(alfa + fascia));
+      });
+    }
+    r(g, px(x0 - w0 * .7), y0 - .5, px(w0 * 1.4), .5, verde(.3));
+    for (let jq = -4; jq <= 4; jq++) {
+      const e = Math.sqrt(1 - (jq / 4.5) ** 2);
+      [[1.5, .05], [1.05, .07], [.55, .1]].forEach(([f, alfa]) => { const l = px(w1 * f * e); r(g, px(x1 - l / 2), y1 + jq / Q, l, .5, verde(alfa)); });
+    }
+    for (let i = 0; i < 18; i++) {
+      const k = (t / 2400 + i / 18) % 1, y = y0 + (y1 - y0) * k, w = w0 + (w1 - w0) * k, x = x0 + (x1 - x0) * k + (caso(i, 7) - .5) * w * .8;
+      r(g, px(x), px(y), .5, .5, `rgba(225,255,235,${(.75 * forza * Math.sin(k * Math.PI)).toFixed(2)})`);
+    }
+    g.globalCompositeOperation = 'source-over';
+  };
   const posizioneUfo = t => {
     if (!s.ufo) return null;
     const k = (t - s.ufo.t0) / DURATA_UFO[s.ufo.tipo];
@@ -1095,13 +1315,20 @@
   };
 
   const disegna = t => {
-    const mosso = !ridotto.matches;
+    const mosso = !ridotto.matches, tondo = v => Math.round(v * Q) / Q;
     g.drawImage(fondo, 0, 0, W, H);
+    if (s.lancette && mosso && t - s.lancette < 1600) g.drawImage(lancette[Math.floor((t - s.lancette) / 1600 * 24) % 24], 159.5, 37.5, 10, 10);
     // luci dei paesi sul mare, qualcuna tremola
     luciPaesi.forEach(([x, y, c], k) => { if (!mosso || (Math.floor(t / 700) + k) % 11) { r(g, x, y, .5, .5, c); r(g, x + .5, y, .5, .5, 'rgba(255,200,120,.35)'); } });
     // UFO
     const p = posizioneUfo(t) || (s.vinto && !mosso ? [276, 38] : null);
     if (p) { g.save(); g.beginPath(); g.rect(214, 34, 36, 28); g.rect(253, 34, 35, 28); g.clip(); g.drawImage(ufo, Math.round(p[0] * Q) / Q - 3, Math.round(p[1] * Q) / Q - 2, 6, 4); g.restore(); }
+    // il disco volante fermo davanti alla finestra
+    if (s.vicino) {
+      g.save(); g.beginPath(); g.rect(214, 34, 36, 42); g.rect(253, 34, 35, 42); g.clip();
+      g.drawImage(ufoVicino[mosso ? Math.floor(t / 250) % 2 : 0], tondo(s.vicino.x - 12), tondo(s.vicino.y - 6 + (mosso ? Math.sin(t / 300) * .5 : 0)), 24, 12);
+      g.restore();
+    }
     if (!s.libro) { r(g, 45.5, 71, .5, 9, 'rgba(18,8,22,.3)'); g.drawImage(libroZ, 46, 70, 4, 10); }
     g.drawImage(moka, 163, 88, 8, 10);
     if (!s.tazza) g.drawImage(tazza, 172, 88, 11, 10);
@@ -1111,8 +1338,8 @@
       r(g, Math.round((166 + Math.sin(t / 420 + i * 2) * 1.2) * Q) / Q, Math.round((87 - k * 9) * Q) / Q, .5, 1, `rgba(240,236,230,${(.45 * (1 - k)).toFixed(2)})`);
     }
     if (!s.giornale) {
-      r(g, 200, 133, 17, .5, 'rgba(18,8,22,.3)'); r(g, 216.5, 127, .5, 6.5, 'rgba(18,8,22,.2)');
-      g.drawImage(giornale, 199.5, 126.5, 17, 7);
+      r(g, 262, 133, 17, .5, 'rgba(18,8,22,.3)'); r(g, 278.5, 127, .5, 6.5, 'rgba(18,8,22,.2)');
+      g.drawImage(giornale, 261.5, 126.5, 17, 7);
     }
     schermo(t, mosso);
     r(g, 151.5, 93, 1, .5, '#5be36b'); r(g, 151.5, 92.5, 1, .5, 'rgba(91,227,107,.3)');
@@ -1121,17 +1348,57 @@
     const batte = s.musica && mosso && Math.floor(t / 300) % 2;
     [16, 28].forEach(cx => g.drawImage(casse[batte ? 1 : 0], cx - 4.5, 98.5, 9, 9));
     r(g, 20, 98, 4, 1.5, '#14131a'); r(g, 20.5, 98.5, 3, .5, s.musica ? '#eaa93a' : '#4a3a2a'); if (s.musica) r(g, 20.5, 99, Math.floor(t / 200) % 6 / 2, .5, '#ffd27a');
-    // cane
-    r(g, 41, 126, 23, 1, 'rgba(18,8,22,.35)'); r(g, 39, 125, 2, 1, 'rgba(18,8,22,.25)');
-    g.drawImage(cane[mosso ? Math.floor(t / 1500) % 2 : 0], 40, 116, 24, 10);
-    if (mosso) { const z = (t / 60) % 40; if (z < 30) mappa(g, zeta, coloriZeta, 38 - z / 6, 110 - z / 2); }
-    // avatar
-    const ox = Math.round(s.x * Q) / Q - 8;
-    r(g, ox + .5, PIEDI - 1, 15, 1, 'rgba(18,8,22,.28)'); r(g, ox + 1.5, PIEDI, 13, .5, 'rgba(18,8,22,.2)');
+    // Duck che dorme, con l'antenna tra le zampe dopo la visita dell'alieno
+    if (!s.duck) {
+      r(g, 41, 126, 23, 1, 'rgba(18,8,22,.35)'); r(g, 39, 125, 2, 1, 'rgba(18,8,22,.25)');
+      g.drawImage(cane[mosso ? Math.floor(t / 1500) % 2 : 0], 40, 116, 24, 10);
+      if (s.antenna) g.drawImage(antennaHD, 34.5, 122.5, 6, 3);
+      if (mosso) { const z = (t / 60) % 40; if (z < 30) mappa(g, zeta, coloriZeta, 38 - z / 6, 110 - z / 2); }
+    }
+    // l'alieno
+    const a = s.alieno;
+    if (a) {
+      if (a.y > PIEDI - 1) r(g, tondo(a.x - 6), PIEDI - .5, 12, 1, 'rgba(18,8,22,.3)');
+      g.globalAlpha = a.alfa ?? 1;
+      g.drawImage(alienoHD(a.antenna, a.mira, mosso && Date.now() < a.parlaFino && Math.floor(t / 140) % 2), tondo(a.x - 13), tondo(a.y - 36.5), 24, 38);
+      g.globalAlpha = 1;
+    }
+    // avatar, che il raggio può sollevare
+    const su = tondo(s.su || 0), ox = tondo(s.x) - 8 + (su && mosso ? tondo(Math.sin(t / 230) * .5) : 0), oy = PIEDI - 60 - su;
+    r(g, ox + .5 + su * .3, PIEDI - 1, 15 - su * .6, 1, 'rgba(18,8,22,.28)'); r(g, ox + 1.5 + su * .3, PIEDI, 13 - su * .6, .5, 'rgba(18,8,22,.2)');
     const posa = s.meta != null && mosso ? (s.dir < 0 ? sinistra : destra)[Math.floor(t / 130) % 4]
       : mosso && Date.now() < s.parlaFino && Math.floor(t / 140) % 2 ? fermoParla : fermo;
-    g.drawImage(posa, ox, PIEDI - 60, 16, 60);
+    if (s.presa) { g.globalAlpha = .6; [[-1, 0], [1, 0], [0, -1], [0, 1]].forEach(([dx, dy]) => g.drawImage(alone, ox + dx, oy + dy, 16, 60)); g.globalAlpha = 1; }
+    g.drawImage(posa, ox, oy, 16, 60);
+    // Duck sveglio: abbaia, corre, salta
+    const d = s.duck;
+    if (d) {
+      const set = d.dir < 0 ? jrSx : jrDx;
+      const img = d.posa === 'salto' ? set.salto : d.posa === 'corsa' ? set.corsa[mosso ? Math.floor(t / 90) % 2 : 0] : d.abbaia && Math.floor(t / 150) % 2 ? set.abbaia : set.fermo;
+      r(g, tondo(d.x - 7), d.y - .5, 14, 1, 'rgba(18,8,22,.3)');
+      const sx = tondo(d.x - 11), sy = tondo(d.y - 15 - (d.alto || 0));
+      g.drawImage(img, sx, sy, 22, 15);
+      if (d.bocca) d.dir < 0 ? g.drawImage(antennaSx, sx - 5, sy + 4.5, 6, 3) : g.drawImage(antennaHD, sx + 20.5, sy + 4.5, 6, 3);
+    }
     illumina();
+    // il raggio traente, il raggio della pistola e la barra del teletrasporto fanno luce da sé
+    if (s.raggio && s.vicino) raggio(s.vicino.x, s.vicino.y + 4, 232, PIEDI, 4, 22, s.raggio.forza, mosso ? t : 0);
+    if (s.presa && a) {
+      g.globalCompositeOperation = 'lighter';
+      const x0 = a.x - 12.4, y0 = a.y - 13.6, x1 = s.x, y1 = oy + 30, n = Math.ceil(Math.hypot(x1 - x0, y1 - y0) * Q), l = Math.hypot(x1 - x0, y1 - y0);
+      for (let i = 0; i <= n; i++) {
+        const k = i / n, o = Math.sin(i * .7 - (mosso ? t / 40 : 0)) * 1.2 * Math.sin(k * Math.PI);
+        r(g, tondo(x0 + (x1 - x0) * k - (y1 - y0) / l * o), tondo(y0 + (y1 - y0) * k + (x1 - x0) / l * o), .5, .5, 'rgba(150,255,180,.6)');
+      }
+      g.globalAlpha = .1; g.drawImage(alone, ox, oy, 16, 60); g.globalAlpha = 1;
+      g.globalCompositeOperation = 'source-over';
+    }
+    if (s.carica) {
+      const bx = tondo(s.x) - 12, by = oy - 8;
+      r(g, bx, by, 24, 4, '#c8c8c8'); r(g, bx, by, 24, .5, '#ffffff'); r(g, bx, by, .5, 4, '#ffffff'); r(g, bx, by + 3.5, 24, .5, '#7a7a7a'); r(g, bx + 23.5, by, .5, 4, '#7a7a7a');
+      r(g, bx + 1, by + 1, 22, 2, '#bdbdbd'); r(g, bx + 1, by + 1, 22, .5, '#7a7a7a'); r(g, bx + 1, by + 1, .5, 2, '#7a7a7a');
+      r(g, bx + 1.5, by + 1.5, 1.5, 1.5, '#000080');
+    }
     // pulviscolo che gira lento nella luce del tramonto
     if (mosso) for (let i = 0; i < 7; i++) {
       const k = (t / 26000 + i / 7) % 1, x = 206 + ((i * 29) % 70) + Math.sin(t / 2300 + i * 2) * 4, y = 116 - k * 46;
@@ -1218,6 +1485,29 @@
   };
   const blip = () => effetto([[84, 0, .08], [88, .08, .14]]);
   const fanfara = () => effetto([[69, 0, .14], [72, .14, .14], [76, .28, .14], [81, .42, .9], [73, .42, .9, .2], [76, .42, .9, .2]]);
+  const giraLancette = () => effetto(Array.from({ length: 16 }, (_, i) => [76 + i, i * .09, .06, .18]));
+  const schiocco = () => effetto([[96, 0, .04, .3], [91, .05, .06, .25]]);
+  // il disco volante: un'onda che sale e scende, con il tremolo dei film di fantascienza
+  const teremin = (ms, da = 520, a = 900) => {
+    if (!preparaAudio()) return;
+    ctx.resume();
+    const t = ctx.currentTime + .03, d = ms / 1000, o = ctx.createOscillator(), lfo = ctx.createOscillator(), lg = ctx.createGain(), v = ctx.createGain();
+    o.type = 'sine'; o.frequency.setValueAtTime(da, t); o.frequency.exponentialRampToValueAtTime(a, t + d * .6); o.frequency.exponentialRampToValueAtTime(da * 1.2, t + d);
+    lfo.frequency.value = 6; lg.gain.value = 22; lfo.connect(lg).connect(o.frequency);
+    v.gain.setValueAtTime(.0008, t); v.gain.exponentialRampToValueAtTime(.4, t + .25); v.gain.setValueAtTime(.4, t + Math.max(.3, d - .3)); v.gain.exponentialRampToValueAtTime(.0008, t + d);
+    o.connect(v).connect(uscita); o.start(t); lfo.start(t); o.stop(t + d + .05); lfo.stop(t + d + .05);
+  };
+  const abbaia = () => {
+    if (!preparaAudio()) return;
+    ctx.resume();
+    const t = ctx.currentTime + .03;
+    [0, .26].forEach(q => { suono(62, t + q, .05, .35, 'square'); suono(57, t + q + .04, .1, .3, 'square'); });
+  };
+  const tonfo = () => {
+    if (!preparaAudio()) return;
+    ctx.resume();
+    suono(38, ctx.currentTime + .03, .2, .6, 'triangle'); colpo(ctx.currentTime + .03, .2);
+  };
 
   /* ---------- logica ---------- */
   const oggetti = {
@@ -1225,19 +1515,21 @@
     moka: { r: [161, 86, 11, 13], x: 167 },
     tazza: { r: [172, 88, 11, 11], x: 177, c: () => !s.tazza },
     orologio: { r: [158, 36, 12, 12], x: 164 },
-    giornale: { r: [198, 124, 20, 12], x: 208, c: () => !s.giornale },
+    giornale: { r: [260, 124, 20, 12], x: 270, c: () => !s.giornale },
     modem: { r: [120, 91, 12, 8], x: 126 },
     monitor: { r: [130, 74, 28, 24], x: 144 },
     poster: { r: [74, 24, 56, 38], x: 102 },
     film: { r: [24, 19, 34, 43], x: 41 },
+    antenna: { r: [33, 121, 9, 5], x: 70, c: () => s.antenna },
     cane: { r: [38, 113, 26, 14], x: 78 },
     radio: { r: [8, 92, 28, 18], x: 34 },
     finestra: { r: [206, 28, 90, 56], x: 251 }
   };
-  const ordineStanza = ['finestra', 'film', 'poster', 'orologio', 'libro', 'monitor', 'modem', 'moka', 'tazza', 'giornale', 'cane', 'radio'];
+  const ordineStanza = ['finestra', 'film', 'poster', 'orologio', 'libro', 'monitor', 'modem', 'moka', 'tazza', 'giornale', 'cane', 'antenna', 'radio'];
   const daUsareCon = ['giornale', 'tazza'];
   let s, verbo = null, pendente = null, turno = 0, bloccato = false, aperto = false, inViaggio = false, rafId = null, timerBattuta = null, apritore = null, origine = null;
-  const nuovoStato = () => ({ x: 110, meta: null, arrivo: null, libro: false, letto: false, tazza: false, versato: false, giornale: false, caffe: false, lettura: 0, schermo: 'vecchio', vinto: false, ufo: null, prossimoUfo: performance.now() + 25000, musica: s ? s.musica : true, parlaFino: 0, filmDetto: false });
+  const nuovoStato = () => ({ x: 110, meta: null, arrivo: null, libro: false, letto: false, tazza: false, versato: false, giornale: false, caffe: false, lettura: 0, schermo: 'vecchio', vinto: false, ufo: null, prossimoUfo: performance.now() + 25000, musica: s ? s.musica : true, parlaFino: 0, filmDetto: false,
+    alienoFatto: false, antenna: false, alieno: null, duck: null, vicino: null, raggio: null, presa: false, carica: false, su: 0, lancette: 0, rapito: null });
   s = nuovoStato();
 
   const nome = id => id === 'tazza' && s.tazza ? T.nomi[s.caffe ? 'tazzaVuota' : s.versato ? 'tazzaPiena' : 'tazza'] : T.nomi[id];
@@ -1246,14 +1538,18 @@
   const aCaso = a => a[Math.floor(Math.random() * a.length)];
 
   const stretto = matchMedia('(max-width: 640px)');
-  const dice = (testo, minimo = 2400) => {
+  // chi: chi parla, se non è il personaggio, con la sua posizione, il colore della battuta e il nome per chi usa un lettore di schermo.
+  const dice = (testo, minimo = 2400, chi = null) => {
     clearTimeout(timerBattuta);
     const dura = Math.max(minimo, testo.length * 55);
     battuta.textContent = testo;
-    const margine = stretto.matches ? 42 : 31;
-    battuta.style.left = Math.min(100 - margine, Math.max(margine, s.x / W * 100)) + '%';
-    voce.textContent = testo;
-    s.parlaFino = Date.now() + Math.min(dura, testo.length * 45);
+    battuta.style.color = chi?.colore || '';
+    const margine = stretto.matches ? 42 : 31, x = chi ? chi.x : s.x, testa = chi ? chi.testa : PIEDI - 64 - s.su - (s.carica ? 6 : 0);
+    battuta.style.left = Math.min(100 - margine, Math.max(margine, x / W * 100)) + '%';
+    battuta.style.bottom = ((H - testa) / H * 100).toFixed(1) + '%';
+    voce.textContent = chi ? chi.nome + ': ' + testo : testo;
+    if (chi) { if (chi.ref) chi.ref.parlaFino = Date.now() + Math.min(dura, testo.length * 45); }
+    else s.parlaFino = Date.now() + Math.min(dura, testo.length * 45);
     timerBattuta = setTimeout(() => { battuta.textContent = ''; }, dura);
     return pausa(Math.min(dura, 2800));
   };
@@ -1304,9 +1600,17 @@
     scegliVerbo(null);
     frase.textContent = usato ? [T.verbi.usa, nome(usato), T.con, nome(id)].join(' ') : [T.verbi[v], nome(id)].join(' ');
     if (id === 'film') s.filmDetto = true;
-    if (dove === 'stanza') { await cammina(oggetti[id].x); if (tok !== turno) return; }
+    const conQualcosa = v === 'usa' && dove === 'tasca' && daUsareCon.includes(id) && !(id === 'tazza' && s.versato) && !usato;
+    // Sollevato dal raggio, il personaggio non cammina: può solo svegliare Duck.
+    if (s.rapito && !conQualcosa) {
+      if (id !== 'cane') return dice(dove === 'tasca' ? T.alieno.ora : T.alieno.lassu);
+      if (!usato && v === 'guarda') return dice(T.alieno.dorme);
+      if (!usato && v === 'prendi') return dice(T.alieno.lassu);
+      return s.rapito(usato === 'giornale' ? 'giornale' : usato || v === 'parla' ? 'chiama' : 'pallina');
+    }
+    if (dove === 'stanza' && !s.rapito) { await cammina(oggetti[id].x); if (tok !== turno) return; }
     if (usato) return usaCon(usato, id);
-    if (v === 'usa' && dove === 'tasca' && daUsareCon.includes(id) && !(id === 'tazza' && s.versato)) {
+    if (conQualcosa) {
       pendente = id;
       verbo = 'usa';
       bottoniVerbi.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.verbo === 'usa')));
@@ -1321,7 +1625,7 @@
     const o = T.o[id];
     if (v === 'prendi') {
       if (dove === 'tasca') return dice(T.base.gia);
-      if (oggetti[id].c) { s[id] = true; blip(); aggiorna(); return dice(o.prendi); }
+      if (oggetti[id].c && id !== 'antenna') { s[id] = true; blip(); aggiorna(); return dice(o.prendi); }
     }
     if (v === 'guarda') {
       if (id === 'libro' && dove === 'tasca') return dice(s.letto ? o.tasca : o.sfoglia);
@@ -1330,7 +1634,12 @@
       if (id === 'monitor' && s.vinto) return dice(o.valido);
       if (id === 'finestra' && posizioneUfo(performance.now())) return dice(o.ufo);
       if (id === 'moka' && s.versato) return dice(T.o.moka.vuota);
-      if (id === 'orologio') { const d = new Date(); if (d.getHours() % 12 === 3 && d.getMinutes() === 0) return dice(o.giusto); }
+      if (id === 'cane' && s.antenna) return dice(o.dopo);
+      if (id === 'orologio') {
+        if (s.alienoFatto) return dice(o.dopo);
+        const ora = new Date().getHours();
+        if (ora === 3 || ora === 15 || provaAlieno) return invasione();
+      }
     }
     if (v === 'usa') {
       if (id === 'tazza' && dove === 'tasca') {
@@ -1366,6 +1675,126 @@
     if (s.versato) return dice(o.gia);
     if (!s.tazza) return dice(o.usa);
     s.versato = true; blip(); aggiorna(); return dice(o.versa);
+  };
+
+  /* ---------- alle tre: l'alieno ---------- */
+  // In locale, con ?alieno nell'indirizzo, l'orologio fa partire la scena a qualsiasi ora: serve a provarla.
+  const provaAlieno = /^(localhost|127\.0\.0\.1|\[::1\]|.*\.local|.*\.test|)$/.test(location.hostname) && new URLSearchParams(location.search).has('alieno');
+  // Un movimento di ms millisecondi; con il movimento ridotto si salta subito alla fine.
+  const anima = (ms, passo) => new Promise(ok => {
+    if (ridotto.matches) { passo(1); return ok(); }
+    const t0 = performance.now();
+    const giro = t => { const k = Math.min(1, (t - t0) / ms); passo(k); k < 1 ? requestAnimationFrame(giro) : ok(); };
+    requestAnimationFrame(giro);
+  });
+  const lentamente = k => k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;
+  const recita = (testo, chi) => { dice(testo, 2400, chi); return pausa(Math.max(1900, testo.length * 52)); };
+  const voceAlieno = () => ({ x: s.alieno.x, testa: s.alieno.y - 40, colore: '#a8ff8a', nome: T.alieno.chi, ref: s.alieno });
+  const voceDuck = () => ({ x: s.duck.x, testa: s.duck.y - 18, colore: '#ffffff', nome: 'Duck' });
+
+  const invasione = async () => {
+    const mio = s, A = T.alieno, ancora = () => s === mio && aperto;
+    bloccato = true;
+    scegliVerbo(null);
+    window.contaEvento?.('easter-egg-alieno');
+    s.alienoFatto = true;
+    s.ufo = null;
+    s.lancette = performance.now();
+    giraLancette();
+    await recita(A.tre); if (!ancora()) return;
+    // il disco volante scende davanti alla finestra
+    s.vicino = { x: 280, y: 18 };
+    teremin(2400);
+    await anima(1800, k => { const e = lentamente(k); s.vicino.x = 280 - 10 * e; s.vicino.y = 18 + 32 * e; }); if (!ancora()) return;
+    // il personaggio arretra a sinistra della scrivania, per lasciare spazio
+    const arretra = cammina(112);
+    await recita(A.arriva); if (!ancora()) return;
+    await arretra; if (!ancora()) return;
+    // il raggio traente porta giù l'alieno, che scende lungo il cono fino al pavimento
+    s.raggio = { forza: 0 };
+    teremin(2600, 300, 420);
+    await anima(400, k => { s.raggio.forza = k; }); if (!ancora()) return;
+    const cima = s.vicino.y + 4, lungoRaggio = y => s.vicino.x + (232 - s.vicino.x) * (y - cima) / (PIEDI - cima);
+    s.alieno = { x: lungoRaggio(72), y: 72, antenna: true, mira: false, parlaFino: 0, alfa: 0 };
+    await anima(1800, k => { const e = lentamente(k); s.alieno.y = 72 + (PIEDI - 72) * e; s.alieno.x = lungoRaggio(s.alieno.y); s.alieno.alfa = Math.min(1, k * 3); }); if (!ancora()) return;
+    await anima(400, k => { s.raggio.forza = 1 - k; }); if (!ancora()) return;
+    s.raggio = null;
+    await recita(A.klaatu, voceAlieno()); if (!ancora()) return;
+    await recita(A.sonoIo); if (!ancora()) return;
+    await recita(A.poster, voceAlieno()); if (!ancora()) return;
+    await recita(A.sito); if (!ancora()) return;
+    await anima(1200, k => { s.alieno.x = 232 - 36 * lentamente(k); }); if (!ancora()) return;
+    s.alieno.mira = true;
+    await recita(A.esemplare, voceAlieno()); if (!ancora()) return;
+    // la pistola a raggi solleva il personaggio
+    s.presa = true;
+    teremin(2400, 700, 1100);
+    anima(2200, k => { if (s === mio) s.su = 16 * lentamente(k); });
+    await recita(A.giu); if (!ancora()) return;
+    s.carica = true;
+    await recita(A.lento, voceAlieno()); if (!ancora()) return;
+    await recita(A.modem); if (!ancora()) return;
+    // tocca a chi gioca: svegliare Duck. Se non succede niente, Duck si sveglia da solo.
+    dice(A.aiuto);
+    bloccato = false;
+    const come = await new Promise(ok => { s.rapito = ok; setTimeout(() => ok('solo'), 12000); });
+    if (!ancora()) return;
+    s.rapito = null;
+    bloccato = true;
+    scegliVerbo(null);
+    // Duck si alza, abbaia, corre sotto il personaggio e salta
+    const sveglia = () => { s.duck = { x: 52, y: 127, dir: 1, posa: 'fermo', abbaia: false, bocca: false, alto: 0 }; };
+    if (come !== 'solo') sveglia();
+    await recita(A[come]); if (!ancora()) return;
+    if (!s.duck) sveglia();
+    s.duck.abbaia = true;
+    abbaia();
+    dice(A.bau, 1800, voceDuck());
+    await pausa(1100); if (!ancora()) return;
+    s.duck.abbaia = false;
+    s.duck.posa = 'corsa';
+    // giù dal tappeto, poi a terra fino all'alieno, sotto i piedi del personaggio sollevato
+    const ax = s.alieno.x, x1 = ax - 20, y1 = PIEDI - 1;
+    await anima(450, k => { s.duck.x = 52 + 32 * k; s.duck.y = 127 + (y1 - 127) * k; }); if (!ancora()) return;
+    await anima(1100, k => { s.duck.x = 84 + (x1 - 84) * k; }); if (!ancora()) return;
+    // il salto: in cima la bocca arriva all'antenna, poi Duck ricade all'indietro con il trofeo
+    s.duck.posa = 'salto';
+    await anima(400, k => { s.duck.x = x1 + 12.5 * k; s.duck.alto = 24.5 * Math.sin(k * Math.PI / 2); }); if (!ancora()) return;
+    s.alieno.antenna = false; s.duck.bocca = true;
+    schiocco();
+    s.presa = false; s.carica = false;
+    anima(340, k => { if (s === mio) s.su = 16 * (1 - k * k); }).then(() => { if (s === mio) tonfo(); });
+    await anima(400, k => { s.duck.x = x1 + 12.5 - 14.5 * k; s.duck.alto = 24.5 * Math.cos(k * Math.PI / 2); }); if (!ancora()) return;
+    s.duck.alto = 0; s.duck.posa = 'fermo';
+    s.alieno.mira = false;
+    await recita(A.ahia, voceAlieno()); if (!ancora()) return;
+    // Duck torna sul tappeto con il trofeo, l'alieno torna nel raggio e risale
+    s.duck.dir = -1; s.duck.posa = 'corsa';
+    const xd = s.duck.x, torna = anima(1700, k => {
+      if (s !== mio) return;
+      s.duck.x = xd - (xd - 52) * k;
+      s.duck.y = s.duck.x > 84 ? y1 : y1 + (127 - y1) * (84 - s.duck.x) / 32;
+    });
+    await recita(A.persa, voceAlieno()); if (!ancora()) return;
+    s.raggio = { forza: 0 };
+    teremin(2400, 420, 300);
+    await anima(300, k => { s.raggio.forza = k; }); if (!ancora()) return;
+    const xa = s.alieno.x;
+    await anima(700, k => { s.alieno.x = xa + (232 - xa) * lentamente(k); }); if (!ancora()) return;
+    await anima(1400, k => { const e = lentamente(k); s.alieno.y = PIEDI - (PIEDI - 72) * e; s.alieno.x = lungoRaggio(s.alieno.y); s.alieno.alfa = Math.min(1, (1 - k) * 3); }); if (!ancora()) return;
+    s.alieno = null;
+    await anima(300, k => { s.raggio.forza = 1 - k; }); if (!ancora()) return;
+    s.raggio = null;
+    await torna; if (!ancora()) return;
+    s.duck = null; s.antenna = true;
+    aggiorna();
+    teremin(1200, 600, 1400);
+    const xv = s.vicino.x, yv = s.vicino.y;
+    await anima(1200, k => { s.vicino.x = xv + 20 * k * k; s.vicino.y = yv - 40 * k * k; }); if (!ancora()) return;
+    s.vicino = null;
+    s.prossimoUfo = performance.now() + 45000;
+    await recita(A.fine); if (!ancora()) return;
+    bloccato = false;
   };
 
   const usaCon = async (oggetto, bersaglio) => {
@@ -1410,7 +1839,7 @@
     if (bloccato) return;
     const [x, y] = daCanvas(e), id = colpito(x, y);
     if (id) return scegli(id, 'stanza');
-    if (y > 100) { ++turno; scegliVerbo(null); cammina(x); }
+    if (y > 100) { if (s.rapito) return dice(T.alieno.lassu); ++turno; scegliVerbo(null); cammina(x); }
   });
 
   let prima = 0;
@@ -1424,7 +1853,7 @@
     }
     // passando davanti al poster del film, una volta per partita, torna in mente Doc
     if (!s.filmDetto && !bloccato && Math.abs(s.x - oggetti.film.x) < 10 && Date.now() > s.parlaFino) { s.filmDetto = true; dice(T.o.film.vicino); }
-    if (!ridotto.matches && !s.vinto && t > s.prossimoUfo) { s.ufo = { t0: t, tipo: 'passa' }; s.prossimoUfo = t + 45000 + Math.random() * 30000; }
+    if (!ridotto.matches && !s.vinto && !s.vicino && t > s.prossimoUfo) { s.ufo = { t0: t, tipo: 'passa' }; s.prossimoUfo = t + 45000 + Math.random() * 30000; }
     disegna(t);
     rafId = requestAnimationFrame(ciclo);
   };

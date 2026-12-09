@@ -149,6 +149,7 @@ html:not(.js) .comando { display: none; }
 .piede a:hover { color: var(--bianco); }
 .piede :focus-visible { outline-color: var(--giallo); }
 .piede .griglia { align-items: end; }
+.piede .privacy { display: block; width: fit-content; margin-top: 10px; }
 .piede .contenuto { grid-column: 4 / span 5; grid-row: 1; align-self: start; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px var(--colonna); padding-bottom: 40px; }
 @media (min-width: 961px) { .piede .contenuto > span:nth-child(2) { grid-row: span 2; } }
 .coniglio { display: block; width: fit-content; margin-top: 10px; font-size: 1.15rem; line-height: 1.2; letter-spacing: .1em; text-decoration: none; filter: grayscale(.2); transition: transform .2s; }
