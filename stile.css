@@ -140,8 +140,8 @@ html:not(.js) .comando { display: none; }
   background: var(--giallo); clip-path: polygon(0 var(--taglio), 100% 0, 100% 100%, 0 100%);
 }
 .contatti .contenuto p { max-width: 36ch; font: 500 1.35rem/1.4 var(--display); }
-.contatti .indirizzo { display: inline-block; margin-top: 16px; font: 700 clamp(1.6rem, 4.6vw, 4rem)/1.05 var(--display); letter-spacing: -.02em; text-decoration-thickness: 3px; text-underline-offset: .14em; overflow-wrap: anywhere; }
-.contatti .indirizzo:hover { text-decoration-thickness: 6px; }
+.contatti .indirizzo { display: inline-block; margin-top: 16px; font: 700 clamp(1.25rem, 2.8vw, 2.4rem)/1.1 var(--display); letter-spacing: -.01em; text-decoration-thickness: 2px; text-underline-offset: .14em; overflow-wrap: anywhere; }
+.contatti .indirizzo:hover { text-decoration-thickness: 4px; }
 .contatti .altro { margin-top: 20px; }
 
 .piede { position: relative; padding-top: 32px; background: var(--nero); color: var(--grigio-chiaro); font-size: .85rem; }
