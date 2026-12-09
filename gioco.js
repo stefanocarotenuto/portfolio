@@ -12,7 +12,7 @@
     gruppi: { verbi: 'Azioni', stanza: 'Nella stanza', tasca: 'Inventario' },
     vuota: 'Niente in tasca.', vai: 'Vai verso', con: 'con',
     nomi: { finestra: 'finestra', poster: 'poster «Under construction»', film: 'poster di Ritorno al futuro', libro: 'libro di Zeldman', monitor: 'computer', moka: 'moka', tazza: 'tazza', tazzaPiena: 'tazza di caffè', tazzaVuota: 'tazza vuota', orologio: 'orologio', modem: 'modem', cane: 'Duck', antenna: 'antenna aliena', radio: 'stereo', giornale: 'giornale' },
-    inizio: 'Inizio Duemila. Il mio primo sito non passa la validazione. Vediamo che si può fare.',
+    inizio: 'Inizio Duemila. Ho appena finito il mio primo sito, ma il validatore, il programma che controlla se il codice rispetta le regole del web, lo boccia. Vediamo che si può fare.',
     base: {
       guarda: ['Niente di speciale.'],
       prendi: ['Meglio lasciarlo dov’è.', 'Non mi serve.'],
@@ -179,7 +179,7 @@
     gruppi: { verbi: 'Actions', stanza: 'In the room', tasca: 'Inventory' },
     vuota: 'Pockets empty.', vai: 'Walk to', con: 'on',
     nomi: { finestra: 'window', poster: '«Under construction» poster', film: '«Back to the Future» poster', libro: 'Zeldman’s book', monitor: 'computer', moka: 'moka pot', tazza: 'mug', tazzaPiena: 'mug of coffee', tazzaVuota: 'empty mug', orologio: 'clock', modem: 'modem', cane: 'Duck', antenna: 'alien antenna', radio: 'stereo', giornale: 'newspaper' },
-    inizio: 'The early 2000s. My first website fails validation. Let’s see what can be done.',
+    inizio: 'The early 2000s. I’ve just finished my first website, but the validator, the tool that checks whether the code follows the rules of the web, rejects it. Let’s see what can be done.',
     base: {
       guarda: ['Nothing special.'],
       prendi: ['Better leave it where it is.', 'I don’t need that.'],
@@ -753,7 +753,7 @@
     for (let yq = 116 * Q; yq < 130 * Q; yq++) for (let xq = 28 * Q + (yq % 2); xq < 90 * Q; xq += 4) r(f, xq / Q, yq / Q, .5, .5, 'rgba(255,200,170,.05)');
     r(f, 29, 117, 60, .5, '#c9874f'); r(f, 29, 128.5, 60, .5, '#c9874f');
     for (let x = 30; x < 88; x += 2) { r(f, x, 118, .5, .5, '#d9a05a'); r(f, x + 1, 128, .5, .5, '#d9a05a'); }
-    for (let cx = 34; cx < 90; cx += 11) {
+    for (let cx = 37; cx < 90; cx += 11) {
       for (let dq = -8; dq <= 8; dq++) { const d = dq / Q, m = 4 - Math.abs(d); r(f, cx - m, 123 + d, .5, .5, '#d9a05a'); r(f, cx + m, 123 + d, .5, .5, '#d9a05a'); const m2 = 2 - Math.abs(d); if (m2 >= 0) { r(f, cx - m2, 123 + d, .5, .5, '#e8c27a'); r(f, cx + m2, 123 + d, .5, .5, '#e8c27a'); } }
       r(f, cx - .5, 122.5, 1, 1, '#2f3a55'); r(f, cx - .5, 122.5, .5, .5, '#4a5a80');
     }
@@ -847,7 +847,7 @@
     jeans: '#4d6c9c', jeansS: '#3a5580', jeansD: '#2c4166', jeansL: '#6789bd', scarpa: '#f2efe8', scarpaS: '#c9c2b6', suola: '#8f877b', riga: '#3d7be0'
   };
   const tavOmino = Object.values(OM);
-  const testaFronteHD = (b, parla) => {
+  const testaFronteHD = (b, parla, chiusi) => {
     b.ell(OM.pelleS, 8.5, 12.5, 1.8, 2.6); b.ell(OM.pelle, 23.5, 12.5, 1.8, 2.6); b.px(OM.pelleD, 8, 12, 1, 2); b.px(OM.pelleS, 24, 12, 1, 2);
     b.poli(OM.pelleS, [13, 18], [19, 18], [19, 25], [13, 25]);
     b.ell(OM.pelle, 16, 11.5, 7, 8.5);
@@ -865,14 +865,19 @@
     b.px(OM.capelliL, 18, 4, 4, 1); b.px(OM.capelliL, 11, 5, 3, 1);
     // sopracciglia, occhi, naso, bocca
     b.px(OM.capelli, 11, 9, 4, 1); b.px(OM.capelli, 18, 9, 4, 1);
-    b.px(OM.bianco, 11, 11, 3, 2); b.px(OM.bianco, 18, 11, 3, 2);
-    b.px(OM.occhio, 12, 11, 2, 2); b.px(OM.occhio, 19, 11, 2, 2); b.px(OM.bianco, 13, 11); b.px(OM.bianco, 20, 11);
+    if (chiusi) { b.px(OM.occhio, 11, 12, 3, 1); b.px(OM.occhio, 18, 12, 3, 1); }
+    else {
+      b.px(OM.bianco, 11, 11, 3, 2); b.px(OM.bianco, 18, 11, 3, 2);
+      b.px(OM.occhio, 12, 11, 2, 2); b.px(OM.occhio, 19, 11, 2, 2); b.px(OM.bianco, 13, 11); b.px(OM.bianco, 20, 11);
+    }
     b.px(OM.pelleS, 16, 12, 1, 3); b.px(OM.pelleS, 15, 15, 3, 1); b.px(OM.pelleL, 17, 13, 1, 2);
     if (parla) { b.px(OM.bocca, 14, 16, 5, 3); b.px(OM.bianco, 14, 16, 5, 1); b.px(OM.labbro, 15, 19, 3, 1); }
     else { b.px(OM.bocca, 14, 17, 5, 1); b.px(OM.bocca, 13, 16); b.px(OM.bocca, 19, 16); b.px(OM.labbro, 15, 18, 3, 1); }
   };
-  const fronteHD = parla => pixelArt(32, 120, tavOmino, x => {
-    const b = pennelli(x);
+  // opz.braccia: 'su' per esultare, 'bere0' e 'bere' per portare la tazza alla bocca, 'libro' per tenerlo aperto;
+  // opz.occhi: 'chiusi'; opz.testa: di quanto ciondola in giù.
+  const fronteHD = (parla, opz = {}) => pixelArt(32, 120, tavOmino, x => {
+    const b = pennelli(x), br = opz.braccia, sxGiu = br !== 'su' && br !== 'libro', dxGiu = !br;
     // jeans larghi, con le pieghe sul fondo
     b.poli(OM.jeans, [7, 57], [25, 57], [26.5, 113], [17, 113], [16.5, 70], [15.5, 70], [15, 113], [5.5, 113]);
     b.poli(OM.jeansD, [5.5, 113], [7, 57], [8.5, 57], [7.5, 113]);
@@ -886,8 +891,17 @@
     });
     // felpa con la zip aperta: maniche, corpo, cappuccio, tasca a marsupio
     b.poli(OM.felpaS, [9, 22], [23, 22], [24, 27], [8, 27]);
-    b.tratto(OM.felpa, 6, [5, 30], [4.5, 53]); b.tratto(OM.felpa, 6, [27, 30], [27.5, 53]);
-    b.tratto(OM.felpaD, 1.2, [2, 32], [1.8, 54]); b.tratto(OM.felpaL, 1.2, [30, 32], [30.2, 54]);
+    if (br === 'su') {
+      b.tratto(OM.felpa, 6, [5, 30], [3.5, 17], [3, 9]); b.tratto(OM.felpa, 6, [27, 30], [28.5, 17], [29, 9]);
+      b.tratto(OM.felpaD, 1.2, [2, 30], [.6, 11]); b.tratto(OM.felpaL, 1.2, [30, 30], [31.4, 11]);
+    } else if (br === 'libro') {
+      b.tratto(OM.felpa, 6, [5, 30], [5.5, 44]); b.tratto(OM.felpa, 6, [27, 30], [26.5, 44]);
+      b.tratto(OM.felpaD, 1.2, [2, 32], [2.6, 44]); b.tratto(OM.felpaL, 1.2, [30, 32], [29.4, 44]);
+    } else {
+      b.tratto(OM.felpa, 6, [5, 30], [4.5, 53]); b.tratto(OM.felpaD, 1.2, [2, 32], [1.8, 54]);
+      if (dxGiu) { b.tratto(OM.felpa, 6, [27, 30], [27.5, 53]); b.tratto(OM.felpaL, 1.2, [30, 32], [30.2, 54]); }
+      else b.tratto(OM.felpa, 6, [27, 30], [28.5, 43]);
+    }
     b.poli(OM.felpa, [6, 26], [11, 23], [21, 23], [26, 26], [25.5, 58], [6.5, 58]);
     b.poli(OM.felpaS, [6.5, 30], [8.5, 30], [8, 58], [6.5, 58]); b.poli(OM.felpaL, [23.5, 30], [25.5, 30], [25.5, 58], [24, 58]);
     b.poli(OM.maglia, [12.5, 23], [19.5, 23], [19, 56], [13, 56]); b.px(OM.magliaL, 17, 26, 1, 28);
@@ -897,28 +911,72 @@
     b.poli(OM.felpaS, [25, 44], [20, 42], [20, 51], [25, 51]); b.poli(OM.felpa, [24, 45], [20.5, 43.5], [20.5, 50], [24, 50]);
     for (let a = 7; a < 25; a += 2) b.px(OM.felpaS, a, 54, 1, 4);
     b.px(OM.felpaD, 6, 57, 20, 1);
-    [[2, 50], [25, 50]].forEach(([a, c]) => { for (let k = 0; k < 6; k += 2) b.px(OM.felpaS, a + k, c, 1, 4); b.px(OM.felpaD, a, c + 4, 6, 1); });
-    b.px(OM.felpaS, 3, 39, 3, 1); b.px(OM.felpaS, 4, 41, 2, 1); b.px(OM.felpaS, 26, 40, 3, 1);
+    [[2, 50, sxGiu], [25, 50, dxGiu]].forEach(([a, c, giu]) => { if (!giu) return; for (let k = 0; k < 6; k += 2) b.px(OM.felpaS, a + k, c, 1, 4); b.px(OM.felpaD, a, c + 4, 6, 1); });
+    if (sxGiu) { b.px(OM.felpaS, 3, 39, 3, 1); b.px(OM.felpaS, 4, 41, 2, 1); }
+    if (dxGiu) b.px(OM.felpaS, 26, 40, 3, 1);
     // mani
-    b.ell(OM.pelle, 4.5, 58, 2.6, 3.4); b.ell(OM.pelle, 27.5, 58, 2.6, 3.4); b.px(OM.pelleS, 2, 57, 1, 3); b.px(OM.pelleL, 29, 57, 1, 3);
-    testaFronteHD(b, parla);
+    if (sxGiu) { b.ell(OM.pelle, 4.5, 58, 2.6, 3.4); b.px(OM.pelleS, 2, 57, 1, 3); }
+    if (dxGiu) { b.ell(OM.pelle, 27.5, 58, 2.6, 3.4); b.px(OM.pelleL, 29, 57, 1, 3); }
+    if (br === 'su') [[3, 9], [29, 9]].forEach(([a, c]) => { b.tratto(OM.felpaS, 5, [a, c + 2], [a, c]); b.ell(OM.pelle, a, c - 3, 2.6, 3.2); });
+    if (br === 'libro') {
+      b.tratto(OM.felpa, 5.5, [5.5, 44], [10, 47]); b.tratto(OM.felpa, 5.5, [26.5, 44], [22, 47]);
+      b.ell(OM.pelle, 11, 47, 2.4, 2.6); b.ell(OM.pelle, 21, 47, 2.4, 2.6);
+    }
+    x.save(); x.translate(0, opz.testa || 0);
+    testaFronteHD(b, parla, opz.occhi === 'chiusi');
+    x.restore();
+    // la mano con la tazza passa davanti al busto o al viso
+    if (br === 'bere0') { b.tratto(OM.felpa, 5.5, [28.5, 43], [24.5, 37]); b.tratto(OM.felpaS, 4.5, [25.5, 38.5], [24.5, 37]); b.ell(OM.pelle, 23.5, 35, 2.4, 2.6); }
+    if (br === 'bere') { b.tratto(OM.felpa, 5.5, [28.5, 43], [23.5, 26]); b.tratto(OM.felpaS, 4.5, [24, 28], [23.5, 26]); b.ell(OM.pelle, 22.5, 23, 2.4, 2.6); }
   });
+  // Un braccio di due pezzi che arriva con la mano in un punto: il gomito si piega verso il basso.
+  const arto = (spalla, mano, L = 14.3) => {
+    let dx = mano[0] - spalla[0], dy = mano[1] - spalla[1], d = Math.hypot(dx, dy);
+    const max = 2 * L - .3;
+    if (d > max) { dx *= max / d; dy *= max / d; d = max; }
+    const h = Math.sqrt(L * L - d * d / 4), mx = spalla[0] + dx / 2, my = spalla[1] + dy / 2;
+    const a = [mx - dy / d * h, my + dx / d * h], c = [mx + dy / d * h, my - dx / d * h];
+    return [a[1] > c[1] ? a : c, [spalla[0] + dx, spalla[1] + dy]];
+  };
   // Di profilo, verso destra. passo: quanto sono aperte le gambe; braccio: dove arriva la mano; alza: la gamba di dietro che passa.
-  const latoHD = (passo, braccio, alza) => pixelArt(32, 120, tavOmino, x => {
-    const b = pennelli(x);
+  // Le pose delle azioni (opz) sono larghe 96 mezzi pixel con il corpo al centro: opz.mano e opz.dietro dicono dove arrivano
+  // le mani, in coordinate della posa in piedi; opz.chino: quanto si piega il busto; opz.giu: quanto si accovaccia.
+  const latoHD = (passo, braccio, alza, opz = null) => pixelArt(opz ? 96 : 32, 120, tavOmino, x => {
+    const b = pennelli(x), giu = opz?.giu || 0, chino = opz?.chino || 0;
+    if (opz) x.translate(32, 0);
+    const tra = (p, q) => [p[0] + (q[0] - p[0]) * giu, p[1] + (q[1] - p[1]) * giu];
+    const anca = tra([16, 62], [10, 86]);
+    // accovacciato: coscia e stinco lunghi 24,5, il ginocchio va in avanti
+    const ginocchio = piede => {
+      const dx = piede[0] - anca[0], dy = piede[1] - anca[1], l = Math.hypot(dx, dy), d = Math.min(l, 48.6), h = Math.sqrt(24.5 ** 2 - d * d / 4);
+      return [anca[0] + dx / l * d / 2 + dy / l * h, anca[1] + dy / l * d / 2 - dx / l * h];
+    };
+    const ruota = ([px, py]) => [anca[0] + (px - 16) * Math.cos(chino) - (py - 62) * Math.sin(chino), anca[1] + (px - 16) * Math.sin(chino) + (py - 62) * Math.cos(chino)];
+    const mano = (spalla, punto, manica, polsino, pelle) => {
+      const [gomito, m] = arto(spalla, punto), ux = m[0] - gomito[0], uy = m[1] - gomito[1], l = Math.hypot(ux, uy) || 1;
+      const polso = [m[0] - ux / l * 4, m[1] - uy / l * 4];
+      b.tratto(manica, 5.5, spalla, gomito, polso);
+      b.tratto(polsino, 4.5, [polso[0] - ux / l * 2, polso[1] - uy / l * 2], polso);
+      b.ell(pelle, m[0], m[1], 2.5, 2.6);
+    };
     const gamba = (col, ombra, piede, ginocchio) => {
-      b.tratto(col, 8, [16, 62], ginocchio, piede);
-      b.tratto(ombra, 2, [13, 64], [ginocchio[0] - 3, ginocchio[1]], [piede[0] - 3, piede[1] - 1]);
+      b.tratto(col, 8, anca, ginocchio, piede);
+      b.tratto(ombra, 2, [anca[0] - 3, anca[1] + 2], [ginocchio[0] - 3, ginocchio[1]], [piede[0] - 3, piede[1] - 1]);
       const [a, c] = piede;
       b.poli(OM.scarpa, [a - 5, c - 1], [a + 2, c - 1], [a + 7, c + 2], [a + 7, c + 4], [a - 5, c + 4]);
       b.px(OM.riga, a - 3, c + 1, 8, 1); b.px(OM.suola, a - 5, c + 4, 12, 2); b.px(OM.scarpaS, a - 5, c, 2, 4);
     };
     const dx = passo * 9;
-    if (alza) { gamba(OM.jeansS, OM.jeansD, [13, 107], [19, 86]); gamba(OM.jeans, OM.jeansS, [16, 112], [16, 87]); }
+    if (giu) { const pd = tra([16, 112], [13, 112]), pa = tra([16, 112], [20, 112]); gamba(OM.jeansS, OM.jeansD, pd, ginocchio(pd)); gamba(OM.jeans, OM.jeansS, pa, ginocchio(pa)); }
+    else if (alza) { gamba(OM.jeansS, OM.jeansD, [13, 107], [19, 86]); gamba(OM.jeans, OM.jeansS, [16, 112], [16, 87]); }
     else { gamba(OM.jeansS, OM.jeansD, [16 - dx, 112], [16 - dx * .45, 87]); gamba(OM.jeans, OM.jeansS, [16 + dx, 112], [16 + dx * .45, 87]); }
-    for (let y = 104; y < 111; y += 3) b.px(OM.jeansS, 13 + (alza ? 0 : dx), y, 6, 1);
+    if (!giu) for (let y = 104; y < 111; y += 3) b.px(OM.jeansS, 13 + (alza ? 0 : dx), y, 6, 1);
+    // dal busto in su, chinato se serve
+    x.save();
+    if (opz) { x.translate(...anca); x.rotate(chino); x.translate(-16, -62); }
     // braccio dietro
-    b.tratto(OM.felpaD, 5, [15, 29], [15 - braccio * .5, 42], [15 - braccio, 54]); b.ell(OM.pelleS, 15 - braccio, 57, 2.3, 3);
+    if (opz?.dietro) mano([15, 29], opz.dietro, OM.felpaD, OM.felpaD, OM.pelleS);
+    else { b.tratto(OM.felpaD, 5, [15, 29], [15 - braccio * .5, 42], [15 - braccio, 54]); b.ell(OM.pelleS, 15 - braccio, 57, 2.3, 3); }
     // corpo con il cappuccio sulla schiena
     b.ell(OM.felpaS, 10.5, 25, 3.5, 4);
     b.poli(OM.felpa, [10, 24], [21, 24], [22, 58], [9.5, 58]);
@@ -928,10 +986,12 @@
     for (let a = 10; a < 22; a += 2) b.px(OM.felpaS, a, 54, 1, 4);
     b.px(OM.felpaD, 9.5, 57, 13, 1);
     // braccio davanti, con il polsino a coste
-    b.tratto(OM.felpa, 5.5, [16, 29], [16 + braccio * .5, 42], [16 + braccio, 53]);
-    b.tratto(OM.felpaL, 1.2, [18.5, 31], [18.5 + braccio * .5, 42], [18 + braccio, 52]);
-    b.tratto(OM.felpaS, 4.5, [16 + braccio * .95, 51], [16 + braccio, 54]);
-    b.ell(OM.pelle, 16 + braccio, 57.5, 2.4, 3); b.px(OM.pelleL, Math.round(17 + braccio), 56, 1, 3);
+    if (!opz) {
+      b.tratto(OM.felpa, 5.5, [16, 29], [16 + braccio * .5, 42], [16 + braccio, 53]);
+      b.tratto(OM.felpaL, 1.2, [18.5, 31], [18.5 + braccio * .5, 42], [18 + braccio, 52]);
+      b.tratto(OM.felpaS, 4.5, [16 + braccio * .95, 51], [16 + braccio, 54]);
+      b.ell(OM.pelle, 16 + braccio, 57.5, 2.4, 3); b.px(OM.pelleL, Math.round(17 + braccio), 56, 1, 3);
+    }
     // testa di profilo
     b.poli(OM.pelleS, [13, 18], [19, 18], [19, 25], [13, 25]);
     b.ell(OM.pelle, 15.5, 11.5, 7, 8.5);
@@ -947,9 +1007,13 @@
     b.px(OM.capelli, 19, 9, 3, 1);
     b.px(OM.bianco, 20, 11, 2, 2); b.px(OM.occhio, 20, 11, 1, 2); b.px(OM.bianco, 21, 11);
     b.px(OM.bocca, 21, 17, 2, 1); b.px(OM.bocca, 20, 16); b.px(OM.labbro, 21, 18, 2, 1);
+    x.restore();
+    // nelle azioni il braccio davanti si disegna per ultimo: può passare davanti alla testa
+    if (opz) mano(ruota([16, 29]), opz.mano, OM.felpa, OM.felpaS, OM.pelle);
   });
   // La moka da tre tazze, in alluminio a otto facce: caldaia, raccordo, bricco, coperchio, manico nero.
-  const moka = pixelArt(16, 20, ['#1c1a1e', '#4e535c', '#6c727c', '#8e949e', '#a9afb8', '#c5cad1', '#dfe3e8', '#f4f6f8'], x => {
+  const tavMoka = ['#1c1a1e', '#4e535c', '#6c727c', '#8e949e', '#a9afb8', '#c5cad1', '#dfe3e8', '#f4f6f8'];
+  const disegnaMoka = x => {
     const b = pennelli(x);
     b.tratto('#1c1a1e', 1.8, [11.5, 4.5], [14.6, 5.2], [14.2, 9], [11.5, 9.6]);
     b.poli('#a9afb8', [4.5, 3.5], [1, 2.2], [2, 4.8], [4.6, 6.2]);
@@ -962,7 +1026,14 @@
     b.px('#4e535c', 5, 10, 6, 1.5); b.px('#4e535c', 2, 19, 12, 1);
     b.poli('#c5cad1', [3.5, 2], [12.5, 2], [12, 3.4], [4, 3.4]);
     b.ell('#1c1a1e', 8, 1.2, 1.6, 1.1);
-  });
+  };
+  const moka = pixelArt(16, 20, tavMoka, disegnaMoka);
+  // La moka in mano, girata con il beccuccio verso la tazza e inclinata di a: 28 × 28 a mezzi pixel, centrata.
+  const mokaInclinata = a => pixelArt(28, 28, tavMoka, x => { x.translate(14, 14); x.rotate(a); x.scale(-1, 1); x.translate(-8, -10); disegnaMoka(x); });
+  // un punto della moka girata (in mezzi pixel del disegno diritto), nella stanza, con il centro in cx, cy
+  const sullaMoka = (cx, cy, a, [px, py]) => { const lx = -(px - 8) / 2, ly = (py - 10) / 2; return [cx + lx * Math.cos(a) - ly * Math.sin(a), cy + lx * Math.sin(a) + ly * Math.cos(a)]; };
+  const MOKA_SU = { cx: 169, cy: 90, a: .35 }, MOKA_VERSA = { cx: 171.8, cy: 86.5, a: .95 };
+  MOKA_SU.img = mokaInclinata(MOKA_SU.a); MOKA_VERSA.img = mokaInclinata(MOKA_VERSA.a);
   // La tazza dei Rolling Stones: ceramica bianca, labbra rosse con l'arco, denti, linguaccia che pende.
   const tazza = pixelArt(22, 20, ['#a39a8d', '#c4bcae', '#d9d2c5', '#ece6da', '#f6f2ea', '#fffaf0', '#7d756a', '#3e322f', '#4a3c38',
     '#d4202c', '#9c1420', '#ff8a90', '#2a060c', '#fff8f0', '#e83a48', '#ff6a74', '#8e1020'], x => {
@@ -984,24 +1055,53 @@
     b.poli('#e83a48', [5.8, 10.4], [12.4, 10.4], [12.8, 14.5], [11.5, 17.2], [9.2, 18.4], [7, 17.2], [5.6, 14.5]);
     b.px('#8e1020', 9, 11, 1, 6); b.px('#ff6a74', 7, 12, 1, 3); b.px('#ff6a74', 11, 12, 1, 2);
   });
+  // La tazza in mano, piccola: 10 × 9 a mezzi pixel.
+  const tazzina = pixelArt(10, 9, ['#ece6da', '#c4bcae', '#a39a8d', '#3e322f', '#d4202c', '#e83a48'], x => {
+    const b = pennelli(x);
+    b.tratto('#c4bcae', 1.4, [7.5, 3], [9.3, 3.6], [9.3, 6], [7.5, 6.6]);
+    b.poli('#ece6da', [.5, 1.5], [8, 1.5], [8, 8.6], [.5, 8.6]); b.poli('#c4bcae', [.5, 1.5], [1.8, 1.5], [1.8, 8.6], [.5, 8.6]);
+    b.ell('#3e322f', 4.25, 1.6, 3.6, .9);
+    b.ell('#d4202c', 4.6, 4.8, 2.3, 1.2); b.ell('#e83a48', 4.6, 5.8, 1, 1.2);
+  });
+  // Il libro di Zeldman aperto, visto da chi guarda: le copertine arancioni e il bordo delle pagine. fase 1 e 2: una pagina che gira.
+  const libroDietro = [0, 1, 2].map(fase => pixelArt(18, 12, ['#e8632a', '#c44c1c', '#ff8a4a', '#fff4e8', '#7a2a10', '#d9cbb8'], x => {
+    const b = pennelli(x);
+    b.poli('#d9cbb8', [1, 2.6], [17, 2.6], [17, 4], [1, 4]); b.px('#fff4e8', 2, 2.8, 14, .6);
+    b.poli('#e8632a', [0, 3], [8.6, 3.6], [8.6, 12], [0, 11]);
+    b.poli('#c44c1c', [9.4, 3.6], [18, 3], [18, 11], [9.4, 12]);
+    b.px('#7a2a10', 8.6, 3.6, .8, 8.4);
+    b.px('#fff4e8', 1.5, 5.5, 6, 1); b.px('#ff8a4a', 2, 8, 5, .8);
+    if (fase === 1) b.poli('#fff4e8', [9, 3.4], [12.5, .2], [14, .2], [10.4, 3.6]);
+    if (fase === 2) b.poli('#fff4e8', [9, 3.4], [5.5, .2], [4, .2], [7.6, 3.6]);
+  }));
+  // La pallina di Duck, da tennis: 5 × 5 a mezzi pixel.
+  const palla = pixelArt(5, 5, ['#c8d84a', '#e8f07a', '#8a9a2a', '#f4f6e0'], x => {
+    const b = pennelli(x);
+    b.ell('#8a9a2a', 2.5, 2.7, 2.4, 2.2); b.ell('#c8d84a', 2.4, 2.4, 2.1, 2); b.ell('#e8f07a', 1.8, 1.8, 1, .9); b.tratto('#f4f6e0', .5, [.8, 3.2], [2.5, 2.4], [4.2, 3.2]);
+  });
   // Duck, un Jack Russell: bianco, la testa fulva con l'orecchio piegato, una macchia sulla schiena, il collare rosso.
   const JR = ['#efe8dc', '#fbf8f2', '#cfc5b4', '#a99d8a', '#c98a3c', '#8e5a24', '#e0a85a', '#1d1418', '#fbf6ee', '#2a1a14', '#e0707a', '#c8322a', '#ffd98a', '#6a4a3a'];
-  // Acciambellato sul tappeto, il muso sulle zampe; respira piano.
-  const caneHD = fiato => pixelArt(48, 20, JR, x => {
-    const b = pennelli(x), y = -fiato * .3;
-    b.tratto('#cfc5b4', 3, [44, 15.5], [46.5, 12.5], [43.5, 17.5], [36, 18]);
+  // Acciambellato sul tappeto, il muso sulle zampe; respira piano. v: come reagisce senza svegliarsi.
+  // zampe: sogna e le muove (-1 o 1); coda: scodinzola (1 o 2); orecchio: lo alza; occhio: lo apre; naso: annusa; denti: ringhia.
+  const caneHD = (fiato, v = {}) => pixelArt(48, 20, JR, x => {
+    const b = pennelli(x), y = -fiato * .3, z = v.zampe || 0;
+    if (v.coda) b.tratto('#efe8dc', 2.4, [41, 12], ...(v.coda === 1 ? [[45, 8.5], [44, 4.5]] : [[46.5, 10], [47.6, 6.2]]));
+    else b.tratto('#cfc5b4', 3, [44, 15.5], [46.5, 12.5], [43.5, 17.5], [36, 18]);
     b.ell('#efe8dc', 27, 12.5 + y, 17, 6.6 + fiato * .5);
     b.ell('#fbf8f2', 26, 8.6 + y, 12, 2.4);
     b.ell('#cfc5b4', 27, 17, 15, 2);
     b.ell('#c98a3c', 34, 9.4 + y, 6.5, 3.4); b.ell('#e0a85a', 33, 8 + y, 3.4, 1.1);
-    b.ell('#efe8dc', 38.5, 13.5, 5.5, 4); b.tratto('#cfc5b4', 1, [33, 15.5], [36, 17.4], [41, 17.4], [43.5, 15]);
-    b.ell('#efe8dc', 6, 18, 5, 1.8); b.ell('#efe8dc', 14, 18.4, 4, 1.5); b.px('#cfc5b4', 3, 18.6, 6, .8); b.px('#cfc5b4', 11, 18.8, 4, .8);
+    b.ell('#efe8dc', 38.5, 13.5, 5.5, 4); b.tratto('#cfc5b4', 1, [33, 15.5], [36, 17.4 + z], [41, 17.4 - z], [43.5, 15]);
+    b.ell('#efe8dc', 6 - z * 2.6, 18 - Math.max(0, z), 5, 1.8); b.ell('#efe8dc', 14 + z * 2.2, 18.4 - Math.max(0, -z), 4, 1.5); b.px('#cfc5b4', 3 - z * 2.6, 18.6 - Math.max(0, z), 6, .8); b.px('#cfc5b4', 11 + z * 2.2, 18.8 - Math.max(0, -z), 4, .8);
     b.ell('#efe8dc', 9.5, 11.5, 7, 5.5);
     b.ell('#efe8dc', 4.5, 14, 4.2, 2.9); b.px('#cfc5b4', 1.5, 15.8, 6, .8);
     b.ell('#c98a3c', 10.5, 9.6, 5.2, 3.8); b.ell('#e0a85a', 11, 7.6, 2.8, .9);
-    b.tratto('#2a1a14', 1, [6.6, 11.2], [8.2, 11.8], [9.8, 11.2]);
-    b.ell('#1d1418', 1.4, 12.8, 1.4, 1.1);
-    b.poli('#8e5a24', [10, 6.4], [14.6, 6], [16.2, 9.4], [13.6, 11.2], [12.4, 8.8]);
+    if (v.occhio) { b.ell('#1d1418', 8.2, 11.1, 1.1, 1); b.px('#fbf6ee', 7.6, 10.4, .6, .6); }
+    else b.tratto('#2a1a14', 1, [6.6, 11.2], [8.2, 11.8], [9.8, 11.2]);
+    if (v.naso) { b.ell('#efe8dc', 2.4, 12.6, 2.6, 2); b.ell('#1d1418', .3, 12, 1.8, 1.3); } else b.ell('#1d1418', 1.4, 12.8, 1.4, 1.1);
+    if (v.denti) { b.px('#2a1a14', 1.6, 14.2, 4, .6); b.px('#fbf6ee', 2.2, 13.6, 2.6, .6); }
+    if (v.orecchio) b.poli('#8e5a24', [10.5, 7], [12, 2.4], [13.6, .8], [15.8, 6.6], [13.6, 9]);
+    else b.poli('#8e5a24', [10, 6.4], [14.6, 6], [16.2, 9.4], [13.6, 11.2], [12.4, 8.8]);
     b.tratto('#c8322a', 1.5, [15.6, 6.4], [17, 15.2]); b.px('#ffd98a', 16.4, 15, 1.2, 1.2);
   });
   // In piedi, di profilo verso destra: 44 × 30 a mezzi pixel, cioè 22 × 15 nella stanza. zampe: di quanto si allungano
@@ -1036,8 +1136,9 @@
   const jrDx = { fermo: jrHD(ZAMPE.fermo), abbaia: jrHD(ZAMPE.fermo, true), corsa: [jrHD(ZAMPE.corsa0), jrHD(ZAMPE.corsa1)], salto: jrHD(ZAMPE.salto, true, true) };
   const jrSx = { fermo: specchia(jrDx.fermo), abbaia: specchia(jrDx.abbaia), corsa: jrDx.corsa.map(specchia), salto: specchia(jrDx.salto) };
   [jrDx, jrSx].forEach(set => [set.fermo, set.abbaia, ...set.corsa, set.salto].forEach(bordoLuce));
-  const cane = [caneHD(0), caneHD(1)];
-  cane.forEach(bordoLuce);
+  const varianti = new Map();
+  const caneV = (fiato, v = {}) => { const k = fiato + JSON.stringify(v); if (!varianti.has(k)) { const c = caneHD(fiato, v); bordoLuce(c); varianti.set(k, c); } return varianti.get(k); };
+  [0, 1].forEach(f => caneV(f));
   // La DeLorean del poster, 40 × 15 a mezzi pixel.
   const delorean = pixelArt(40, 15, ['#f2f4f7', '#d6dae0', '#b9bec7', '#8f95a0', '#6a707b', '#1a2238', '#56709a', '#0c0c12', '#18171d', '#dfe3ea', '#8c929c', '#fff6c8', '#ff4a2e', '#ffb050'], x => {
     const b = pennelli(x);
@@ -1235,6 +1336,26 @@
   const destra = [[1, 5, false], [0, 1, true], [1, -3, false], [0, 1, true]].map(([p, br, al]) => latoHD(p, br, al));
   const sinistra = destra.map(specchia);
   [fermo, fermoParla, ...destra, ...sinistra].forEach(bordoLuce);
+  // Le pose delle azioni. Di profilo, una coppia [verso destra, verso sinistra] larga 48 nella stanza; di fronte, larghe 16.
+  const coppia = opz => { const d = latoHD(0, 0, false, opz), sx = specchia(d); bordoLuce(d); bordoLuce(sx); return [d, sx]; };
+  const davanti = opz => { const c = fronteHD(false, opz); bordoLuce(c); return c; };
+  // dove si ferma il personaggio per prendere la tazza, versare il caffè, scrivere al computer, raccogliere il giornale
+  const STA = { libro: 41, tazza: 165, moka: 161, monitor: 126, giornale: 256 };
+  const versoMano = ([wx, wy], sta) => [(wx - sta + 8) * 2, (wy - (PIEDI - 60)) * 2];
+  const MANICO = [14, 7], BECCO = [1, 2.2];
+  const POSE = {
+    libro: [coppia({ mano: [31, 22] }), coppia({ mano: [30, 4] })],
+    tazza: [coppia({ mano: [30, 36] }), coppia({ mano: [41, 26] })],
+    giornale: [coppia({ chino: .45, giu: .5, mano: [34, 66] }), coppia({ chino: .9, giu: 1, mano: [44, 94] })],
+    moka: [coppia({ mano: versoMano([163 + MANICO[0] / 2, 88 + MANICO[1] / 2], STA.moka) }),
+      ...[MOKA_SU, MOKA_VERSA].map(m => coppia({ mano: versoMano(sullaMoka(m.cx, m.cy, m.a, MANICO), STA.moka) }))],
+    tasti: [coppia({ mano: [40, 36], dietro: [33, 38] }), coppia({ mano: [43, 34], dietro: [35, 36] })],
+    lancia: coppia({ mano: [34, 28] }),
+    stereo: coppia({ mano: [36, 36] }),
+    bere: [davanti({ braccia: 'bere0' }), davanti({ braccia: 'bere', occhi: 'chiusi' })],
+    libroAperto: [davanti({ braccia: 'libro' }), davanti({ braccia: 'libro', occhi: 'chiusi' }), davanti({ braccia: 'libro', occhi: 'chiusi', testa: 2 })],
+    esulta: davanti({ braccia: 'su' })
+  };
   // la sagoma verde del personaggio preso dal raggio
   const alone = crea('canvas', { width: fermo.width, height: fermo.height });
   { const x = alone.getContext('2d'); x.drawImage(fermo, 0, 0); x.globalCompositeOperation = 'source-in'; x.fillStyle = '#7dffb0'; x.fillRect(0, 0, alone.width, alone.height); }
@@ -1321,8 +1442,13 @@
       g.restore();
     }
     if (!s.libro) { r(g, 45.5, 71, .5, 9, 'rgba(18,8,22,.3)'); g.drawImage(libroZ, 46, 70, 4, 10); }
-    g.drawImage(moka, 163, 88, 8, 10);
-    if (!s.tazza) g.drawImage(tazza, 172, 88, 11, 10);
+    if (!s.mokaPosa) g.drawImage(moka, 163, 88, 8, 10);
+    if (!s.tazza || s.tazzaGiu) g.drawImage(tazza, 172, 88, 11, 10);
+    // il caffè appena versato fuma nella tazza
+    if (mosso && s.tazzaFuma) for (let i = 0; i < 2; i++) {
+      const k = (t / 900 + i / 2) % 1;
+      r(g, tondo(177 + Math.sin(t / 300 + i * 3)), tondo(87 - k * 6), .5, 1, `rgba(240,236,230,${(.4 * (1 - k)).toFixed(2)})`);
+    }
     // il vapore della moka appena tolta dal fuoco
     if (mosso && !s.versato) for (let i = 0; i < 3; i++) {
       const k = (t / 1600 + i / 3) % 1;
@@ -1334,7 +1460,8 @@
     }
     schermo(t, mosso);
     r(g, 151.5, 93, 1, .5, '#5be36b'); r(g, 151.5, 92.5, 1, .5, 'rgba(91,227,107,.3)');
-    [0, 1, 2].forEach(i => r(g, 123.5 + i * 2, 95, 1, .5, mosso && ((t / 90 + i * 7) % 5 < 2) ? '#5be36b' : (i === 0 ? '#5be36b' : '#2a4a2e')));
+    const ritmo = s.modemFino > t ? 30 : 90;
+    [0, 1, 2].forEach(i => r(g, 123.5 + i * 2, 95, 1, .5, mosso && ((t / ritmo + i * 7) % 5 < 2) ? '#5be36b' : (i === 0 ? '#5be36b' : '#2a4a2e')));
     // stereo: altoparlanti e display
     const batte = s.musica && mosso && Math.floor(t / 300) % 2;
     [16, 28].forEach(cx => g.drawImage(casse[batte ? 1 : 0], cx - 4.5, 98.5, 9, 9));
@@ -1342,10 +1469,16 @@
     // Duck che dorme, con l'antenna tra le zampe dopo la visita dell'alieno
     if (!s.duck) {
       r(g, 41, 126, 23, 1, 'rgba(18,8,22,.35)'); r(g, 39, 125, 2, 1, 'rgba(18,8,22,.25)');
-      g.drawImage(cane[mosso ? Math.floor(t / 1500) % 2 : 0], 40, 116, 24, 10);
+      const df = s.duckFa && t - s.duckFa.t0 < s.duckFa.ms ? s.duckFa : null, fase = mosso && df ? Math.floor((t - df.t0) / 150) % 2 : 0;
+      const v = !df ? {} : df.tipo === 'sogno' ? { zampe: fase ? 1 : -1 } : df.tipo === 'coda' ? { coda: fase + 1 } : df.tipo === 'naso' ? { naso: fase }
+        : df.tipo === 'ringhio' ? { denti: true } : { [df.tipo]: true };
+      g.drawImage(caneV(mosso ? Math.floor(t / 1500) % 2 : 0, v), 40 + (df?.tipo === 'ringhio' && fase ? .5 : 0), 116, 24, 10);
       if (s.antenna) g.drawImage(antennaHD, 34.5, 122.5, 6, 3);
-      if (mosso) { const z = (t / 60) % 40; if (z < 30) mappa(g, zeta, coloriZeta, 38 - z / 6, 110 - z / 2); }
+      // le zeta salgono verso destra, lontano dallo stereo; con un occhio aperto o mentre ringhia, niente zeta
+      const sveglio = df && (df.tipo === 'occhio' || df.tipo === 'ringhio');
+      if (mosso && !sveglio) { const z = (t / 60) % 40; if (z < 30) mappa(g, zeta, coloriZeta, 46 + z / 6, 110 - z / 2); }
     }
+    if (s.palla) g.drawImage(palla, tondo(s.palla.x - 1.25), tondo(s.palla.y - 2.5), 2.5, 2.5);
     // l'alieno
     const a = s.alieno;
     if (a) {
@@ -1357,10 +1490,20 @@
     // avatar, che il raggio può sollevare
     const su = tondo(s.su || 0), ox = tondo(s.x) - 8 + (su && mosso ? tondo(Math.sin(t / 230) * .5) : 0), oy = PIEDI - 60 - su;
     r(g, ox + .5 + su * .3, PIEDI - 1, 15 - su * .6, 1, 'rgba(18,8,22,.28)'); r(g, ox + 1.5 + su * .3, PIEDI, 13 - su * .6, .5, 'rgba(18,8,22,.2)');
-    const posa = s.meta != null && mosso ? (s.dir < 0 ? sinistra : destra)[Math.floor(t / 130) % 4]
+    // durante un'azione (prendere, bere, leggere, scrivere) la posa dell'azione prende il posto di quella ferma
+    const az = s.meta == null ? s.posa : null;
+    const posa = az ? az.img : s.meta != null && mosso ? (s.dir < 0 ? sinistra : destra)[Math.floor(t / 130) % 4]
       : mosso && Date.now() < s.parlaFino && Math.floor(t / 140) % 2 ? fermoParla : fermo;
     if (s.presa) { g.globalAlpha = .6; [[-1, 0], [1, 0], [0, -1], [0, 1]].forEach(([dx, dy]) => g.drawImage(alone, ox + dx, oy + dy, 16, 60)); g.globalAlpha = 1; }
-    g.drawImage(posa, ox, oy, 16, 60);
+    const largo = az?.largo || 16, salto = az?.su || 0;
+    g.drawImage(posa, ox - (largo - 16) / 2, oy - salto, largo, 60);
+    az?.sopra?.(ox, oy - salto);
+    // la moka in mano, davanti al personaggio, con il filo di caffè che scende nella tazza
+    const mp = s.mokaPosa;
+    if (mp) {
+      g.drawImage(mp.img, tondo(mp.x), tondo(mp.y), mp.w, mp.h);
+      if (mp.getto) for (let y = tondo(mp.getto[1]); y < 89; y += .5) r(g, tondo(mp.getto[0] + (mosso ? Math.sin(y * 2 + t / 60) * .25 : 0)), y, .5, .5, '#4a2a14');
+    }
     // Duck sveglio: abbaia, corre, salta
     const d = s.duck;
     if (d) {
@@ -1398,16 +1541,27 @@
   };
 
   /* ---------- musica (composizione originale, 6/8 in la minore) ---------- */
+  // Arrangiata come sulle schede audio FM dei primi anni Novanta: melodia al centro, controcanto a sinistra, arpeggio a destra,
+  // accordi tenuti larghi, basso morbido e un po' di riverbero. A ogni giro cambia qualcosa; quando arriva l'alieno cambia brano.
   let ctx = null, uscita = null, onda = null, rumore = null, orologio = null, passo = 0, prossima = 0;
-  const E = .2;
+  let musica = null, eco = null, canali = null, umore = 'stanza';
+  const E = .2, E_MISTERO = .3, VOLUME = .65;
   const melodia = [[69, 2], [72, 1], [76, 2], [72, 1], [81, 3], [76, 3], [77, 2], [76, 1], [74, 2], [72, 1], [74, 3], [77, 2], [74, 1],
     [71, 2], [74, 1], [80, 2], [76, 1], [77, 2], [76, 1], [74, 2], [71, 1], [72, 2], [71, 1], [69, 2], [76, 1], [69, 6],
     [72, 2], [77, 1], [81, 2], [77, 1], [79, 2], [77, 1], [76, 2], [77, 1], [74, 2], [77, 1], [82, 2], [77, 1], [80, 3], [76, 2], [74, 1],
     [72, 2], [76, 1], [81, 2], [79, 1], [77, 2], [74, 1], [81, 2], [77, 1], [76, 2], [74, 1], [71, 2], [68, 1], [69, 6]];
-  const passi = [];
-  melodia.forEach(([m, d]) => { passi.push([m, d]); for (let i = 1; i < d; i++) passi.push(null); });
+  // il controcanto: si muove soprattutto dove la melodia tiene una nota lunga
+  const controcanto = [[60, 3], [64, 3], [67, 2], [65, 1], [64, 3], [62, 3], [65, 3], [69, 2], [67, 1], [65, 3], [64, 3], [62, 3], [59, 3], [62, 3], [60, 3], [64, 3],
+    [72, 2], [71, 1], [69, 2], [67, 1], [65, 3], [69, 3], [72, 3], [69, 3], [65, 3], [62, 3], [64, 2], [62, 1], [59, 3], [60, 3], [64, 3], [65, 3], [62, 3], [64, 3], [62, 3], [64, 2], [62, 1], [60, 3]];
+  const inPassi = note => { const p = []; note.forEach(([m, d]) => { p.push([m, d]); for (let i = 1; i < d; i++) p.push(null); }); return p; };
+  const passi = inPassi(melodia), passiContro = inPassi(controcanto);
   const giro = ['Am', 'Am', 'Dm', 'Dm', 'E7', 'E7', 'Am', 'Am', 'F', 'F', 'Bb', 'E7', 'Am', 'Dm', 'E7', 'Am'];
   const accordi = { Am: [[45, 52], [57, 60, 64]], Dm: [[50, 45], [57, 62, 65]], E7: [[40, 47], [56, 62, 64]], F: [[41, 48], [57, 60, 65]], Bb: [[46, 53], [58, 62, 65]] };
+  // il brano dell'alieno: più lento, accordi sospesi sopra un la che non si muove, campanelli radi e un orologio che ticchetta
+  const mistero = {
+    accordi: [[57, 60, 64, 71], [58, 62, 65, 69], [57, 60, 64, 71], [56, 59, 62, 65]],
+    campane: inPassi([[76, 3], [75, 3], [77, 4], [70, 2], [76, 2], [83, 1], [81, 3], [74, 3], [68, 3]])
+  };
   const hz = m => 440 * 2 ** ((m - 69) / 12);
   const suono = (m, t, dur, vol, tipo = 'onda') => {
     const o = ctx.createOscillator(), v = ctx.createGain();
@@ -1420,12 +1574,80 @@
     o.start(t);
     o.stop(t + dur + .02);
   };
-  const colpo = (t, vol) => {
+  const colpo = (t, vol, dove = uscita) => {
     const n = ctx.createBufferSource(), v = ctx.createGain(), filtro = ctx.createBiquadFilter();
     n.buffer = rumore; filtro.type = 'highpass'; filtro.frequency.value = 6000;
     v.gain.setValueAtTime(vol, t); v.gain.exponentialRampToValueAtTime(.0008, t + .06);
-    n.connect(filtro).connect(v).connect(uscita);
+    n.connect(filtro).connect(v).connect(dove);
     n.start(t); n.stop(t + .08);
+  };
+  // Una voce FM: un'onda (la modulante) fa vibrare l'altezza di un'altra (la portante). Più è forte la modulante, più il suono è
+  // brillante: qui parte forte e cala, così l'attacco è squillante e la coda morbida. tiene 0 dà un suono a campana, che si spegne da solo.
+  const fm = (dove, m, t, dur, vol, { rapporto = 1, indice = 2, fine = .5, attacco = .01, tiene = .6, rilascio = .15, vibrato = false } = {}) => {
+    const f = hz(m), o = ctx.createOscillator(), mod = ctx.createOscillator(), mg = ctx.createGain(), v = ctx.createGain();
+    o.frequency.value = f; mod.frequency.value = f * rapporto;
+    mg.gain.setValueAtTime(f * indice, t); mg.gain.exponentialRampToValueAtTime(f * fine + .01, t + Math.min(dur, .45));
+    mod.connect(mg).connect(o.frequency);
+    v.gain.setValueAtTime(.0008, t);
+    v.gain.linearRampToValueAtTime(vol, t + attacco);
+    let fineSuono = t + dur;
+    if (tiene) {
+      const ferma = Math.max(t + dur, t + attacco + .2);
+      v.gain.exponentialRampToValueAtTime(vol * tiene, t + attacco + .18);
+      v.gain.setValueAtTime(vol * tiene, ferma);
+      v.gain.exponentialRampToValueAtTime(.0008, ferma + rilascio);
+      fineSuono = ferma + rilascio;
+    } else v.gain.exponentialRampToValueAtTime(.0008, t + dur);
+    const fermi = [o, mod];
+    if (vibrato && dur > .45) {
+      const lfo = ctx.createOscillator(), lg = ctx.createGain();
+      lfo.frequency.value = 5.5;
+      lg.gain.setValueAtTime(0, t); lg.gain.setValueAtTime(0, t + .25); lg.gain.linearRampToValueAtTime(f * .009, t + .6);
+      lfo.connect(lg).connect(o.frequency);
+      fermi.push(lfo);
+    }
+    o.connect(v).connect(dove);
+    fermi.forEach(x => { x.start(t); x.stop(fineSuono + .05); });
+  };
+  // gli accordi tenuti: due onde a dente di sega leggermente stonate tra loro, una a sinistra e una a destra, con un filtro che si apre piano
+  const tappeto = (m, t, dur, vol, da = 800, a = 1500) => {
+    [[-8, canali.sinistra], [8, canali.destra]].forEach(([cent, dove]) => {
+      const o = ctx.createOscillator(), fl = ctx.createBiquadFilter(), v = ctx.createGain();
+      o.type = 'sawtooth'; o.frequency.value = hz(m); o.detune.value = cent;
+      fl.type = 'lowpass'; fl.Q.value = .4;
+      fl.frequency.setValueAtTime(da, t); fl.frequency.exponentialRampToValueAtTime(a, t + dur);
+      v.gain.setValueAtTime(0, t); v.gain.linearRampToValueAtTime(vol, t + .35);
+      v.gain.setValueAtTime(vol, t + dur - .1); v.gain.exponentialRampToValueAtTime(.0008, t + dur + .5);
+      o.connect(fl).connect(v).connect(dove);
+      o.start(t); o.stop(t + dur + .55);
+    });
+  };
+  // la grancassa: un'onda che scende di colpo, appena accennata
+  const cassa = (t, vol) => {
+    const o = ctx.createOscillator(), v = ctx.createGain();
+    o.frequency.setValueAtTime(120, t); o.frequency.exponentialRampToValueAtTime(46, t + .12);
+    v.gain.setValueAtTime(vol, t); v.gain.exponentialRampToValueAtTime(.0008, t + .22);
+    o.connect(v).connect(canali.basso); o.start(t); o.stop(t + .25);
+  };
+  // il riverbero: la risposta di una stanza piccola, fatta di rumore che si spegne in un secondo e mezzo
+  const riverbero = () => {
+    const lungo = Math.floor(ctx.sampleRate * 1.5), ir = ctx.createBuffer(2, lungo, ctx.sampleRate);
+    for (let c = 0; c < 2; c++) {
+      const d = ir.getChannelData(c);
+      let prima = 0;
+      for (let i = 0; i < lungo; i++) { prima = prima * .55 + (Math.random() * 2 - 1) * .45; d[i] = prima * (1 - i / lungo) ** 3; }
+    }
+    const cv = ctx.createConvolver(); cv.buffer = ir;
+    return cv;
+  };
+  // un canale per strumento: posizione tra sinistra e destra e quanta parte va nel riverbero
+  const canale = (pan, mandata) => {
+    const g = ctx.createGain();
+    let dopo = g;
+    if (ctx.createStereoPanner) { const p = ctx.createStereoPanner(); p.pan.value = pan; g.connect(p); dopo = p; }
+    dopo.connect(musica);
+    const m = ctx.createGain(); m.gain.value = mandata; dopo.connect(m).connect(eco);
+    return g;
   };
   const preparaAudio = () => {
     if (ctx) return true;
@@ -1438,24 +1660,57 @@
     const n = 32, re = new Float32Array(n), im = new Float32Array(n);
     for (let k = 1; k < n; k++) re[k] = 2 * Math.sin(Math.PI * k * .25) / (Math.PI * k);
     onda = ctx.createPeriodicWave(re, im);
-    rumore = ctx.createBuffer(1, ctx.sampleRate * .1, ctx.sampleRate);
+    rumore = ctx.createBuffer(1, ctx.sampleRate * .5, ctx.sampleRate);
     const d = rumore.getChannelData(0);
     for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    musica = ctx.createGain(); musica.gain.value = VOLUME; musica.connect(uscita);
+    eco = riverbero(); const ritorno = ctx.createGain(); ritorno.gain.value = .5; eco.connect(ritorno).connect(musica);
+    canali = { melodia: canale(.1, .3), contro: canale(-.45, .35), arpeggio: canale(.5, .45), sinistra: canale(-.7, .4), destra: canale(.7, .4), basso: canale(0, .08), ritmo: canale(.3, .12) };
     return true;
   };
+  const passoStanza = (t, p) => {
+    const b = p % 6, battuta = Math.floor(p / 6) % 16, variante = Math.floor(p / 96) % 4, nome = giro[battuta], [basso, acc] = accordi[nome];
+    // il basso sul primo e sul quarto ottavo, la grancassa sul primo, il charleston leggero
+    if (b === 0 || b === 3) fm(canali.basso, basso[b ? 1 : 0], t, E * 2.4, b ? .4 : .48, { indice: 1.3, fine: .3, tiene: .45, rilascio: .1 });
+    if (b === 0) cassa(t, .4);
+    if (b === 0 || b === 3) colpo(t, b ? .1 : .13, canali.ritmo);
+    else if (variante) colpo(t, .05, canali.ritmo);
+    // gli accordi tenuti: partono quando cambia l'accordo e durano finché resta lo stesso
+    if (b === 0 && (battuta === 0 || giro[battuta - 1] !== nome)) {
+      let quante = 1;
+      while (battuta + quante < 16 && giro[battuta + quante] === nome) quante++;
+      acc.forEach(m => tappeto(m, t, quante * 6 * E, .045));
+    }
+    const nota = passi[p % 96];
+    if (nota) fm(canali.melodia, nota[0], t, nota[1] * E * .92, .42, { indice: 2.4, fine: .7, tiene: .6, vibrato: true });
+    // dal secondo giro entra l'arpeggio; al secondo e al quarto anche il controcanto
+    if (variante) fm(canali.arpeggio, [acc[0], acc[1], acc[2], acc[0] + 12, acc[2], acc[1]][b], t, E * 2, .17, { rapporto: 3, indice: 2.2, fine: .2, tiene: 0 });
+    const contro = variante % 2 && passiContro[p % 96];
+    if (contro) fm(canali.contro, contro[0], t, contro[1] * E * .9, .2, { rapporto: 2, indice: 1, fine: .5, attacco: .06, tiene: .8, rilascio: .2, vibrato: true });
+  };
+  const passoMistero = (t, p) => {
+    const b = p % 6, acc = mistero.accordi[Math.floor(p / 6) % 4];
+    if (b === 0) {
+      fm(canali.basso, 45, t, E_MISTERO * 6, .45, { indice: .9, fine: .25, tiene: .7, rilascio: .4 });
+      acc.forEach(m => tappeto(m, t, E_MISTERO * 6, .05, 500, 900));
+    }
+    if (b === 0 || b === 3) colpo(t, .08, canali.ritmo);
+    const c = mistero.campane[p % 24];
+    if (c) fm(canali.arpeggio, c[0], t, 1.8, .2, { rapporto: 3.5, indice: 3, fine: .2, tiene: 0 });
+  };
   const programma = () => {
+    const vuole = s.mistero ? 'mistero' : 'stanza';
+    // cambio di brano: quello in corso sfuma, il nuovo riparte da capo e sale piano
+    if (vuole !== umore) {
+      umore = vuole; passo = 0;
+      const ora = ctx.currentTime, g = musica.gain;
+      prossima = Math.max(prossima, ora + 1);
+      g.cancelScheduledValues(ora); g.setValueAtTime(g.value, ora); g.linearRampToValueAtTime(0, ora + .8);
+      g.setValueAtTime(0, prossima - .05); g.linearRampToValueAtTime(VOLUME, prossima + .6);
+    }
     while (prossima < ctx.currentTime + .3) {
-      const t = prossima, b = passo % 6, [basso, acc] = accordi[giro[Math.floor(passo / 6) % 16]];
-      if (b === 0) { suono(basso[0], t, E * 2.2, .55, 'triangle'); colpo(t, .12); }
-      else if (b === 3) { suono(basso[1], t, E * 2.2, .45, 'triangle'); colpo(t, .08); }
-      else acc.forEach(m => suono(m, t, E * .55, .07));
-      const nota = passi[passo % passi.length];
-      if (nota) {
-        const [m, d] = nota;
-        if (d >= 3) for (let i = 0; i < d * 3; i++) suono(m, t + i * E / 3, E / 3 * .95, .32 * (1 - i / (d * 4)));
-        else suono(m, t, d * E * .9, .34);
-      }
-      prossima += E;
+      umore === 'mistero' ? passoMistero(prossima, passo) : passoStanza(prossima, passo);
+      prossima += umore === 'mistero' ? E_MISTERO : E;
       passo++;
     }
   };
@@ -1464,11 +1719,19 @@
     ctx.resume();
     if (orologio) return;
     passo = 0;
+    umore = s.mistero ? 'mistero' : 'stanza';
     prossima = ctx.currentTime + .08;
+    musica.gain.cancelScheduledValues(0); musica.gain.setValueAtTime(VOLUME, ctx.currentTime);
     orologio = setInterval(programma, 50);
     programma();
   };
-  const fermaMusica = () => { clearInterval(orologio); orologio = null; };
+  // spenta, la musica sfuma in un attimo, così gli accordi tenuti e il riverbero non restano sospesi
+  const fermaMusica = () => {
+    clearInterval(orologio); orologio = null;
+    if (!musica) return;
+    const ora = ctx.currentTime;
+    musica.gain.cancelScheduledValues(ora); musica.gain.setValueAtTime(musica.gain.value, ora); musica.gain.linearRampToValueAtTime(0, ora + .25);
+  };
   const effetto = note => {
     if (!preparaAudio()) return;
     ctx.resume();
@@ -1500,16 +1763,82 @@
     ctx.resume();
     suono(38, ctx.currentTime + .03, .2, .6, 'triangle'); colpo(ctx.currentTime + .03, .2);
   };
+  // I rumori della stanza. versi: note brevi con un timbro scelto; soffio: rumore filtrato che parte dopo quando secondi.
+  const versi = (note, tipo) => {
+    if (!preparaAudio()) return;
+    ctx.resume();
+    const t = ctx.currentTime + .03;
+    note.forEach(([m, quando, dur, vol]) => suono(m, t + quando, dur, vol, tipo));
+  };
+  const soffio = (quando, dur, vol, f0, f1 = f0, tipo = 'bandpass', q = 1.2) => {
+    if (!preparaAudio()) return;
+    ctx.resume();
+    const t = ctx.currentTime + .03 + quando, n = ctx.createBufferSource(), fl = ctx.createBiquadFilter(), v = ctx.createGain();
+    n.buffer = rumore; n.loop = true;
+    fl.type = tipo; fl.Q.value = q;
+    fl.frequency.setValueAtTime(f0, t); fl.frequency.exponentialRampToValueAtTime(f1, t + dur);
+    v.gain.setValueAtTime(.0008, t); v.gain.exponentialRampToValueAtTime(vol, t + Math.min(.02, dur / 4)); v.gain.exponentialRampToValueAtTime(.0008, t + dur);
+    n.connect(fl).connect(v).connect(uscita);
+    n.start(t); n.stop(t + dur + .02);
+  };
+  // un'onda che scivola da una frequenza all'altra
+  const glissato = (da, a, dur, vol, tipo = 'triangle') => {
+    if (!preparaAudio()) return;
+    ctx.resume();
+    const t = ctx.currentTime + .03, o = ctx.createOscillator(), v = ctx.createGain();
+    o.type = tipo; o.frequency.setValueAtTime(da, t); o.frequency.exponentialRampToValueAtTime(a, t + dur);
+    v.gain.setValueAtTime(.0008, t); v.gain.exponentialRampToValueAtTime(vol, t + dur * .3); v.gain.exponentialRampToValueAtTime(.0008, t + dur);
+    o.connect(v).connect(uscita); o.start(t); o.stop(t + dur + .02);
+  };
+  // la tastiera meccanica: un colpo secco ogni 60-130 millisecondi
+  const tasti = ms => { for (let q = 0; q < ms / 1000; q += .06 + Math.random() * .07) soffio(q, .025, .5, 2600 + Math.random() * 1800, undefined, 'highpass', .7); };
+  // il «ding» delle finestre di errore
+  const erroreSuono = () => effetto([[81, 0, .1, .22], [76, .09, .4, .22]]);
+  const pagina = () => soffio(0, .22, .3, 1600, 4200, 'bandpass', .6);
+  const sbadiglio = () => glissato(330, 190, .9, .25);
+  const sorso = () => { soffio(.05, .16, .4, 1000, 520); soffio(.4, .2, .4, 950, 460); };
+  const gorgoglio = () => { for (let i = 0; i < 11; i++) soffio(i * .085, .1, .28, 420 + Math.random() * 380, 300, 'bandpass', 5); };
+  const tintinnio = () => versi([[96, 0, .05, .12], [100, .03, .12, .08]], 'sine');
+  const clic = () => { soffio(0, .03, .5, 2500, 2500, 'highpass'); versi([[64, 0, .03, .12]], 'square'); };
+  const wuf = () => versi([[52, 0, .05, .12], [47, .05, .09, .1]], 'square');
+  const codaSuono = () => versi([[36, 0, .07, .35], [36, .3, .07, .3], [36, .6, .07, .25], [36, .9, .07, .2]], 'triangle');
+  const rimbalzo = (vol = 1) => versi([[57, 0, .05, .35 * vol]], 'triangle');
+  const annusa = () => { soffio(0, .06, .3, 2600); soffio(.13, .06, .3, 2600); soffio(.28, .08, .25, 2300); };
+  const ringhio = () => {
+    if (!preparaAudio()) return;
+    ctx.resume();
+    const t = ctx.currentTime + .03, o = ctx.createOscillator(), fl = ctx.createBiquadFilter(), v = ctx.createGain(), lfo = ctx.createOscillator(), lg = ctx.createGain();
+    o.type = 'sawtooth'; o.frequency.value = 72; fl.type = 'lowpass'; fl.frequency.value = 380;
+    lfo.frequency.value = 23; lg.gain.value = .1; lfo.connect(lg).connect(v.gain);
+    v.gain.setValueAtTime(.0008, t); v.gain.exponentialRampToValueAtTime(.2, t + .15); v.gain.setValueAtTime(.2, t + .8); v.gain.exponentialRampToValueAtTime(.0008, t + 1.1);
+    o.connect(fl).connect(v).connect(uscita); o.start(t); lfo.start(t); o.stop(t + 1.15); lfo.stop(t + 1.15);
+  };
+  // il modem a 56k: compone il numero, la risposta, poi il fischio e il fruscio della negoziazione
+  const modemSuono = () => {
+    if (!preparaAudio()) return;
+    ctx.resume();
+    const t = ctx.currentTime + .03;
+    const tono = (f, q, d, vol, tipo = 'sine') => {
+      const o = ctx.createOscillator(), v = ctx.createGain();
+      o.type = tipo; o.frequency.value = f;
+      v.gain.setValueAtTime(vol, t + q); v.gain.setValueAtTime(0, t + q + d);
+      o.connect(v).connect(uscita); o.start(t + q); o.stop(t + q + d + .01);
+    };
+    [[697, 1209], [770, 1336], [852, 1477], [697, 1336], [941, 1336], [770, 1209]].forEach(([a, b], i) => { tono(a, i * .13, .09, .1); tono(b, i * .13, .09, .1); });
+    tono(2100, .95, .45, .07);
+    for (let i = 0; i < 10; i++) tono(i % 2 ? 1200 : 2400, 1.45 + i * .05, .05, .04, 'square');
+    soffio(1.95, .7, .25, 3200, 1400, 'bandpass', .5);
+  };
 
   /* ---------- logica ---------- */
   const oggetti = {
-    libro: { r: [42, 66, 12, 16], x: 48, c: () => !s.libro },
-    moka: { r: [161, 86, 11, 13], x: 167 },
-    tazza: { r: [172, 88, 11, 11], x: 177, c: () => !s.tazza },
+    libro: { r: [42, 66, 12, 16], x: STA.libro, c: () => !s.libro },
+    moka: { r: [161, 86, 11, 13], x: STA.moka },
+    tazza: { r: [172, 88, 11, 11], x: STA.tazza, c: () => !s.tazza },
     orologio: { r: [158, 36, 12, 12], x: 164 },
-    giornale: { r: [260, 124, 20, 12], x: 270, c: () => !s.giornale },
+    giornale: { r: [260, 124, 20, 12], x: STA.giornale, c: () => !s.giornale },
     modem: { r: [120, 91, 12, 8], x: 126 },
-    monitor: { r: [130, 74, 28, 24], x: 144 },
+    monitor: { r: [130, 74, 28, 24], x: STA.monitor },
     poster: { r: [74, 24, 56, 38], x: 102 },
     film: { r: [24, 19, 34, 43], x: 41 },
     antenna: { r: [33, 121, 9, 5], x: 70, c: () => s.antenna },
@@ -1520,8 +1849,9 @@
   const ordineStanza = ['finestra', 'film', 'poster', 'orologio', 'libro', 'monitor', 'modem', 'moka', 'tazza', 'giornale', 'cane', 'antenna', 'radio'];
   const daUsareCon = ['giornale', 'tazza'];
   let s, verbo = null, pendente = null, turno = 0, bloccato = false, aperto = false, inViaggio = false, rafId = null, timerBattuta = null, apritore = null, origine = null;
-  const nuovoStato = () => ({ x: 110, meta: null, arrivo: null, libro: false, letto: false, tazza: false, versato: false, giornale: false, caffe: false, lettura: 0, schermo: 'vecchio', vinto: false, ufo: null, prossimoUfo: performance.now() + 25000, musica: s ? s.musica : true, parlaFino: 0, filmDetto: false,
-    alienoFatto: false, antenna: false, alieno: null, duck: null, vicino: null, raggio: null, presa: false, carica: false, su: 0, lancette: 0, rapito: null });
+  const nuovoStato = () => ({ x: 110, meta: null, arrivo: null, libro: false, letto: false, tazza: false, versato: false, giornale: false, caffe: false, lettura: 0, schermo: 'vecchio', vinto: false, ufo: null, prossimoUfo: performance.now() + 25000, prossimoSogno: performance.now() + 15000, musica: s ? s.musica : true, parlaFino: 0, filmDetto: false,
+    alienoFatto: false, antenna: false, alieno: null, duck: null, vicino: null, raggio: null, presa: false, carica: false, su: 0, lancette: 0, rapito: null,
+    posa: null, azione: null, duckFa: null, palla: null, mokaPosa: null, tazzaGiu: false, tazzaFuma: false, modemFino: 0, mistero: false });
   s = nuovoStato();
 
   const nome = id => id === 'tazza' && s.tazza ? T.nomi[s.caffe ? 'tazzaVuota' : s.versato ? 'tazzaPiena' : 'tazza'] : T.nomi[id];
@@ -1549,6 +1879,7 @@
   const cammina = meta => new Promise(ok => {
     s.arrivo?.();
     meta = Math.min(310, Math.max(10, meta));
+    s.posa = null; s.azione = null;
     if (ridotto.matches) { s.x = meta; s.meta = null; s.arrivo = null; return ok(); }
     s.dir = meta >= s.x ? 1 : -1;
     s.meta = meta;
@@ -1615,9 +1946,10 @@
 
   const reagisci = (v, id, dove) => {
     const o = T.o[id];
+    reazione(v, id);
     if (v === 'prendi') {
       if (dove === 'tasca') return dice(T.base.gia);
-      if (oggetti[id].c && id !== 'antenna') { s[id] = true; blip(); aggiorna(); return dice(o.prendi); }
+      if (oggetti[id].c && id !== 'antenna') { allunga(id, () => { s[id] = true; blip(); aggiorna(); }); return dice(o.prendi); }
     }
     if (v === 'guarda') {
       if (id === 'libro' && dove === 'tasca') return dice(s.letto ? o.tasca : o.sfoglia);
@@ -1636,22 +1968,26 @@
     if (v === 'usa') {
       if (id === 'tazza' && dove === 'tasca') {
         if (s.caffe) return dice(o.finita);
-        s.caffe = true; aggiorna(); return dice(o.bevi);
+        s.caffe = true; aggiorna(); bevi(); return dice(o.bevi);
       }
       if (id === 'moka') return versa();
       // Usare il libro vuol dire leggerlo; usare il monitor, rimettersi al lavoro.
       if (id === 'libro' && dove === 'tasca') {
         if (s.letto) return dice(o.letto);
-        if (!s.caffe) return dice(o.sonno);
-        s.letto = true; return dice(o.leggi);
+        if (!s.caffe) { leggi(false); return dice(o.sonno); }
+        s.letto = true; leggi(true); return dice(o.leggi);
       }
       if (id === 'monitor') {
         if (s.vinto) return dice(o.dopo);
         if (s.letto) return vinci();
-        s.schermo = 'errori';
+        const mio = s;
+        scrivi(1100).then(() => { if (s === mio && !s.vinto) { s.schermo = 'errori'; erroreSuono(); } });
         return dice(s.caffe ? (s.libro ? o.nonLetto : o.sveglio) : (s.libro ? o.caffeManca : o.usa));
       }
       if (id === 'radio') {
+        s.dir = -1;
+        sequenza([{ posa: lato(POSE.stereo), ms: 320 }]);
+        clic(); duckFa('orecchio', 800);
         impostaMusica(!s.musica);
         return dice(s.musica ? o.accendi : o.spegni);
       }
@@ -1666,7 +2002,97 @@
     if (s.caffe) return dice(o.basta);
     if (s.versato) return dice(o.gia);
     if (!s.tazza) return dice(o.usa);
-    s.versato = true; blip(); aggiorna(); return dice(o.versa);
+    s.versato = true; aggiorna();
+    // la tazza torna sulla scrivania, la moka si gira e versa, poi la tazza piena torna in tasca
+    s.dir = 1;
+    const [ferma, su, giu] = POSE.moka.map(c => lato(c));
+    const inMano = m => ({ img: m.img, x: m.cx - 7, y: m.cy - 7, w: 14, h: 14 });
+    sequenza([
+      { posa: ferma, ms: 260, fai: () => { s.tazzaGiu = true; s.mokaPosa = { img: moka, x: 163, y: 88, w: 8, h: 10 }; tintinnio(); } },
+      { posa: su, ms: 240, fai: () => { s.mokaPosa = inMano(MOKA_SU); } },
+      { posa: giu, ms: 1000, fai: () => { s.mokaPosa = { ...inMano(MOKA_VERSA), getto: sullaMoka(MOKA_VERSA.cx, MOKA_VERSA.cy, MOKA_VERSA.a, BECCO) }; s.tazzaFuma = true; gorgoglio(); } },
+      { posa: su, ms: 240, fai: () => { s.mokaPosa = inMano(MOKA_SU); } },
+      { posa: ferma, ms: 200, fai: () => { s.mokaPosa = { img: moka, x: 163, y: 88, w: 8, h: 10 }; } },
+      { fai: () => { s.mokaPosa = null; s.tazzaGiu = false; s.tazzaFuma = false; blip(); } }
+    ]);
+    return dice(o.versa);
+  };
+
+  /* ---------- le azioni del personaggio e le reazioni di Duck ---------- */
+  // Una sequenza di pose: ognuna resta ms millisecondi e può cambiare qualcosa nella stanza (fai). Se il personaggio
+  // si rimette in cammino, o con il movimento ridotto, le pose si saltano e restano solo i cambiamenti.
+  const sequenza = async passi => {
+    const mio = s, io = {};
+    s.azione = io;
+    for (const p of passi) {
+      if (s !== mio) return;
+      p.fai?.();
+      if (ridotto.matches || s.azione !== io) continue;
+      s.posa = p.posa || null;
+      if (p.ms) await pausa(p.ms);
+    }
+    if (s === mio && s.azione === io) { s.posa = null; s.azione = null; }
+  };
+  const lato = (c, extra) => ({ img: c[s.dir < 0 ? 1 : 0], largo: 48, ...extra });
+  const fronte = (img, sopra, su = 0) => ({ img, largo: 16, sopra, su });
+  // Allunga il braccio verso il libro sulla mensola, la tazza sulla scrivania o il giornale per terra: l'oggetto sparisce al tocco.
+  const allunga = (id, fatto) => {
+    s.dir = 1;
+    const [mezzo, pieno] = POSE[id];
+    // per il libro sulla mensola si alza sulle punte
+    return sequenza([{ posa: lato(mezzo), ms: 170 }, { posa: lato(pieno, { su: id === 'libro' ? 1.5 : 0 }), ms: 300, fai: fatto }, { posa: lato(mezzo), ms: 170 }]);
+  };
+  const tazzaIn = (dx, dy) => (ox, oy) => g.drawImage(tazzina, ox + dx, oy + dy, 5, 4.5);
+  const bevi = () => {
+    const [porta, sorsa] = POSE.bere;
+    return sequenza([
+      { posa: fronte(porta, tazzaIn(9.3, 15.3)), ms: 240 },
+      { posa: fronte(sorsa, tazzaIn(6.6, 7.8)), ms: 1000, fai: sorso },
+      { posa: fronte(porta, tazzaIn(9.3, 15.3)), ms: 240 }
+    ]);
+  };
+  // Legge il libro di Zeldman: gira le pagine; senza caffè gli si chiudono gli occhi e ciondola la testa.
+  const leggi = sveglio => {
+    const [aperti, chiusi, giu] = POSE.libroAperto, libro = fase => (ox, oy) => g.drawImage(libroDietro[fase], ox + 3.5, oy + 19.5, 9, 6);
+    const gira = [{ posa: fronte(aperti, libro(1)), ms: 160 }, { posa: fronte(aperti, libro(2)), ms: 160 }];
+    return sequenza(sveglio
+      ? [{ posa: fronte(aperti, libro(0)), ms: 450, fai: pagina }, ...gira, { posa: fronte(aperti, libro(0)), ms: 450, fai: pagina }, ...gira, { posa: fronte(aperti, libro(0)), ms: 450 }]
+      : [{ posa: fronte(aperti, libro(0)), ms: 500, fai: pagina }, { posa: fronte(chiusi, libro(0)), ms: 400, fai: sbadiglio },
+        { posa: fronte(giu, libro(0)), ms: 600 }, { posa: fronte(chiusi, libro(0)), ms: 250 }, { posa: fronte(aperti, libro(0)), ms: 400 }]);
+  };
+  // Scrive al computer, girato verso la tastiera.
+  const scrivi = ms => {
+    s.dir = 1;
+    tasti(ms);
+    return sequenza(Array.from({ length: Math.round(ms / 110) }, (_, i) => ({ posa: lato(POSE.tasti[i % 2]), ms: 110 })));
+  };
+  // Il sito è valido: braccia in alto e due saltelli.
+  const esulta = () => sequenza([0, 3, 1, 0, 3, 1, 0].map((su, i) => ({ posa: fronte(POSE.esulta, null, su), ms: i === 6 ? 600 : su === 3 ? 170 : 110 })));
+  // Lancia la pallina a Duck, che apre un occhio e torna a dormire.
+  const lancia = async () => {
+    const mio = s;
+    s.dir = -1;
+    const x0 = s.x - 9, y0 = PIEDI - 46;
+    sequenza([{ posa: lato(POSE.lancia), ms: 280 }]);
+    s.palla = { x: x0, y: y0 };
+    await anima(520, k => { if (s === mio) { s.palla.x = x0 + (66 - x0) * k; s.palla.y = y0 + (127 - y0) * k - Math.sin(k * Math.PI) * 8; } });
+    if (s !== mio) return;
+    rimbalzo();
+    await anima(260, k => { if (s === mio) { s.palla.x = 66 - k; s.palla.y = 127 - Math.sin(k * Math.PI) * 2.5; } });
+    if (s !== mio) return;
+    rimbalzo(.4);
+    duckFa('occhio', 1300);
+  };
+  // Duck reagisce senza svegliarsi: sogno, coda, orecchio, occhio, naso, ringhio.
+  const duckFa = (tipo, ms) => { if (!s.duck) s.duckFa = { tipo, t0: performance.now(), ms }; };
+  const sogna = () => { duckFa('sogno', 1600); if (Math.random() < .5) setTimeout(wuf, 500); };
+  const reazione = (v, id) => {
+    if (id === 'cane' && v === 'guarda') sogna();
+    else if (id === 'cane' && v === 'parla') { duckFa('coda', 1600); codaSuono(); }
+    else if (id === 'cane' && v === 'usa') lancia();
+    else if (id === 'antenna' && v === 'prendi') { duckFa('ringhio', 1300); ringhio(); }
+    else if (id === 'giornale' && v === 'parla') duckFa('orecchio', 1700);
+    else if (id === 'modem' && v === 'usa') { modemSuono(); s.modemFino = performance.now() + 2600; }
   };
 
   /* ---------- alle tre: l'alieno ---------- */
@@ -1690,6 +2116,7 @@
     scegliVerbo(null);
     window.contaEvento?.('easter-egg-alieno');
     s.alienoFatto = true;
+    s.mistero = true;
     s.ufo = null;
     s.lancette = performance.now();
     giraLancette();
@@ -1784,6 +2211,7 @@
     const xv = s.vicino.x, yv = s.vicino.y;
     await anima(1200, k => { s.vicino.x = xv + 20 * k * k; s.vicino.y = yv - 40 * k * k; }); if (!ancora()) return;
     s.vicino = null;
+    s.mistero = false;
     s.prossimoUfo = performance.now() + 45000;
     await recita(A.fine); if (!ancora()) return;
     bloccato = false;
@@ -1791,6 +2219,7 @@
 
   const usaCon = async (oggetto, bersaglio) => {
     if (oggetto === 'tazza' && bersaglio === 'moka') return versa();
+    if (oggetto === 'tazza' && bersaglio === 'cane') { duckFa('naso', 1400); annusa(); }
     const speciale = T.o[bersaglio]?.[oggetto];
     if (speciale && oggetto !== bersaglio) return dice(speciale);
     return dice(T.base.con);
@@ -1798,11 +2227,13 @@
 
   const vinci = async () => {
     bloccato = true;
+    scrivi(2400);
     await dice(T.o.monitor.vinci1);
     s.schermo = 'valido';
     s.vinto = true;
     s.ufo = { t0: performance.now(), tipo: 'via' };
     fanfara();
+    esulta();
     await dice(T.o.monitor.vinci2);
     await pausa(1200);
     bloccato = false;
@@ -1845,6 +2276,7 @@
     }
     // passando davanti al poster del film, una volta per partita, torna in mente Doc
     if (!s.filmDetto && !bloccato && Math.abs(s.x - oggetti.film.x) < 10 && Date.now() > s.parlaFino) { s.filmDetto = true; dice(T.o.film.vicino); }
+    if (!ridotto.matches && !s.duck && !bloccato && t > s.prossimoSogno) { sogna(); s.prossimoSogno = t + 15000 + Math.random() * 5000; }
     if (!ridotto.matches && !s.vinto && !s.vicino && t > s.prossimoUfo) { s.ufo = { t0: t, tipo: 'passa' }; s.prossimoUfo = t + 45000 + Math.random() * 30000; }
     disegna(t);
     rafId = requestAnimationFrame(ciclo);
@@ -1933,7 +2365,7 @@
     si ? avviaMusica() : fermaMusica();
   };
 
-  const benvenuto = () => setTimeout(() => { if (aperto) dice(T.inizio, 12000); }, 500);
+  const benvenuto = () => setTimeout(() => { if (aperto) dice(T.inizio, 15000); }, 500);
   const inizia = (subito = true) => {
     s = nuovoStato();
     verbo = null; pendente = null; bloccato = false; turno++;
